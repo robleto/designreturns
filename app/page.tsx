@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { Container } from "@/components/site-chrome";
+import { Explorer, type ExplorerPerson } from "@/components/explorer/explorer";
 import { ProfileCard } from "@/components/profile-parts";
+import { Container, SiteFooter } from "@/components/site-chrome";
+import { buttonVariants } from "@/components/ui/button";
 import { getListedProfiles } from "@/lib/profiles";
+import { isTodo } from "@/lib/format";
+import { sectorsFor } from "@/lib/taxonomy";
 
 const TERMS = [
   {
@@ -21,78 +25,85 @@ const TERMS = [
   },
 ];
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
 export default function Home() {
   const profiles = getListedProfiles();
 
+  // Only what the explorer needs crosses to the client.
+  const people: ExplorerPerson[] = profiles.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    headline: p.headline,
+    initials: initials(p.name),
+    sectors: sectorsFor(p.industries),
+    state: p.state,
+    availability: p.availability,
+    remote: p.remote,
+    linkedin: p.linkedin && !isTodo(p.linkedin) ? p.linkedin : undefined,
+    photo: p.photo && !isTodo(p.photo) ? p.photo : undefined,
+  }));
+
   return (
     <>
-      <section aria-labelledby="positioning" className="border-b border-rule">
-        <Container className="grid gap-10 pb-14 pt-14 sm:pt-20 lg:grid-cols-12">
-          <div className="lg:col-span-9">
-            <h1
-              id="positioning"
-              className="font-serif text-[2.6rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.75rem]"
-            >
-              Design engineers in regulated industries <span className="text-muted">—</span>{" "}
-              <em className="text-ledger">finance first.</em>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              A register of individual designers and builders whose work shipped through compliance — in asset
-              management, banking, fintech and insurance, and next in health and government.
-            </p>
-          </div>
-          <div className="flex items-end lg:col-span-3 lg:justify-end">
-            <Link
-              href="/apply/"
-              className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper no-underline hover:bg-ledger"
-            >
-              Apply with evidence <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <main id="main" className="flex-1">
+        <Explorer people={people} />
 
-      <section aria-label="How the register works" className="border-b border-rule">
-        <Container>
-          <ol className="grid divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
-            {TERMS.map((t) => (
-              <li key={t.n} className="py-8 md:px-6 md:first:pl-0 md:last:pr-0">
-                <p className="font-mono text-xs text-muted">{t.n}</p>
-                <h2 className="mt-2 font-serif text-xl leading-snug">{t.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{t.body}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section aria-labelledby="register" className="pt-14">
-        <Container>
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink pb-3">
-            <h2 id="register" className="font-serif text-3xl tracking-tight">
-              The register
-            </h2>
-            <p className="font-mono text-xs text-muted tabular">
-              {profiles.length} admitted · most recently verified first ·{" "}
-              <Link href="/rubric/" className="text-ink">
-                how admission works
-              </Link>
-            </p>
-          </div>
-
-          {profiles.length === 0 ? (
-            <p className="py-16 text-muted">No one is listed yet.</p>
-          ) : (
-            <ul className="grid gap-x-8 gap-y-14 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-              {profiles.map((p) => (
-                <li key={p.slug} className="flex">
-                  <ProfileCard profile={p} />
+        <section aria-label="How the register works" className="border-b">
+          <Container>
+            <ol className="grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
+              {TERMS.map((t) => (
+                <li key={t.n} className="py-10 md:px-6 md:first:pl-0 md:last:pr-0">
+                  <p className="text-small tabular text-muted-foreground">{t.n}</p>
+                  <h2 className="mt-2 text-h3 font-semibold">{t.title}</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{t.body}</p>
                 </li>
               ))}
-            </ul>
-          )}
-        </Container>
-      </section>
+            </ol>
+          </Container>
+        </section>
+
+        <section id="register" aria-labelledby="register-h" className="scroll-mt-6 pt-16">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b pb-4">
+              <div>
+                <h2 id="register-h" className="font-display text-h1">
+                  The register
+                </h2>
+                <p className="mt-1 text-small text-muted-foreground tabular">
+                  {profiles.length} admitted · most recently verified first ·{" "}
+                  <Link href="/rubric/" className="text-foreground">
+                    how admission works
+                  </Link>
+                </p>
+              </div>
+              <Link href="/apply/" className={buttonVariants()}>
+                Apply with evidence
+              </Link>
+            </div>
+
+            {profiles.length === 0 ? (
+              <p className="py-16 text-muted-foreground">No one is listed yet.</p>
+            ) : (
+              <ul className="grid gap-x-8 gap-y-14 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+                {profiles.map((p) => (
+                  <li key={p.slug} className="flex">
+                    <ProfileCard profile={p} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Container>
+        </section>
+      </main>
+      <SiteFooter />
     </>
   );
 }

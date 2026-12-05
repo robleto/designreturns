@@ -13,7 +13,8 @@ let cache: Profile[] | null = null;
  * throws, which fails `next build` — a bad profile can never ship.
  */
 export function loadAllProfiles(): Profile[] {
-  if (cache) return cache;
+  // Cached for the build; re-read in dev so profile edits show without a restart.
+  if (cache && process.env.NODE_ENV === "production") return cache;
   const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
   const errors: string[] = [];
   const profiles: Profile[] = [];

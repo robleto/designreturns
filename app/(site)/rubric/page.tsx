@@ -24,10 +24,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="grid gap-4 border-t border-ink py-10 lg:grid-cols-12">
-      <p className="font-mono text-sm text-muted lg:col-span-2">§ {n}</p>
+    <section id={id} aria-labelledby={`${id}-h`} className="grid gap-4 border-t border-border py-10 lg:grid-cols-12">
+      <p className="text-small tabular text-muted-foreground lg:col-span-2">§ {n}</p>
       <div className="lg:col-span-10">
-        <h2 id={`${id}-h`} className="font-serif text-3xl tracking-tight">
+        <h2 id={`${id}-h`} className="font-display text-3xl tracking-tight">
           {title}
         </h2>
         <div className="mt-5 max-w-3xl space-y-4 leading-relaxed">{children}</div>
@@ -38,8 +38,8 @@ function Section({
 
 function Line({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <li id={id.toLowerCase()} className="grid grid-cols-[3.25rem_1fr] gap-2 border-b border-rule py-3 last:border-b-0">
-      <a href={`#${id.toLowerCase()}`} className="font-mono text-sm text-muted no-underline hover:underline">
+    <li id={id.toLowerCase()} className="grid grid-cols-[3.25rem_1fr] gap-2 border-b border-border py-3 last:border-b-0">
+      <a href={`#${id.toLowerCase()}`} className="text-small tabular text-muted-foreground no-underline hover:underline">
         {id}
       </a>
       <div>{children}</div>
@@ -65,11 +65,11 @@ export default function RubricPage() {
   return (
     <Container className="pt-10 sm:pt-14">
       <header className="pb-10">
-        <p className="font-mono text-xs text-muted">Public admission rubric · v1</p>
-        <h1 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.02] tracking-[-0.02em] sm:text-6xl">
+        <p className="text-small text-muted-foreground">Public admission rubric · v1</p>
+        <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.02] tracking-[-0.02em] sm:text-6xl">
           Admission by evidence, <em className="text-ledger">not taste.</em>
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Everyone listed — the founder included — met the same rules, written here in full. Every decision cites
           the line it rests on.
         </p>
@@ -80,7 +80,7 @@ export default function RubricPage() {
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">Evidence tiers</caption>
           <thead>
-            <tr className="border-b border-ink font-mono text-xs text-muted">
+            <tr className="border-b border-border text-small text-muted-foreground">
               <th scope="col" className="py-2 pr-4 font-normal">
                 Tier
               </th>
@@ -91,9 +91,9 @@ export default function RubricPage() {
           </thead>
           <tbody>
             {TIER_ROWS.map((r) => (
-              <tr key={r.t} className="border-b border-rule align-top">
+              <tr key={r.t} className="border-b border-border align-top">
                 <th scope="row" className="py-4 pr-6">
-                  <span className="inline-grid size-8 place-items-center border border-ink font-mono font-medium">
+                  <span className="inline-grid size-8 place-items-center border border-border font-mono font-medium">
                     {r.t}
                   </span>
                 </th>
@@ -151,7 +151,7 @@ export default function RubricPage() {
           Every application gets a decision within <strong className="tabular">14 days</strong>. There are three
           outcomes, and each cites the rubric line it rests on (for example, “R3” or “X3”).
         </p>
-        <dl className="divide-y divide-rule border-y border-rule">
+        <dl className="divide-y divide-border border-y border-border">
           <div className="grid gap-1 py-3 sm:grid-cols-[14rem_1fr]">
             <dt className="font-medium text-ledger">Admitted</dt>
             <dd>The evidence meets the rubric. Your profile is published with a “Verified” date.</dd>
@@ -182,11 +182,11 @@ export default function RubricPage() {
         </ul>
       </Section>
 
-      <section className="border-t border-ink py-12">
-        <p className="font-serif text-2xl">Your work shipped through review. Show us.</p>
+      <section className="border-t border-border py-12">
+        <p className="font-display text-2xl">Your work shipped through review. Show us.</p>
         <Link
           href="/apply/"
-          className="mt-5 inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper no-underline hover:bg-ledger"
+          className="mt-5 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground no-underline hover:bg-ledger"
         >
           Apply with evidence <span aria-hidden="true">→</span>
         </Link>

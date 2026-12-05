@@ -2,7 +2,7 @@
 
 **designreturns.com** — an evidence-based directory of design engineers and brand/marketing builders in finance and other regulated industries. Admission by evidence, not taste. Free to be listed, forever. Spotlight is editorial, never sold.
 
-Static Next.js (App Router, TypeScript, Tailwind v4). No database, no paid services: profiles are JSON files in this repo, validated with zod at build time; applications arrive through Netlify Forms.
+Static Next.js (App Router, TypeScript, Tailwind v4), styled on shadcn/ui tokens with the ohm type system (Coconat display, Helvetica Neue everywhere else). No database, no paid services: profiles are JSON files in this repo, validated with zod at build time; applications arrive through Netlify Forms.
 
 ## Run locally
 
@@ -28,7 +28,9 @@ To preview the production build: `npx serve out` (or any static file server poin
 2. Create `content/profiles/<slug>.json`. The file name must equal the `slug`. Copy `greg-robleto.json` as a template.
 3. Fill every field:
    - `highlight` — `{ title, url, outcome, image, imageAlt }`. Put the image in `public/profiles/<slug>/` and reference it as `/profiles/<slug>/highlight.jpg`; leave `image` as `""` to get the typographic plate instead.
-   - `specialties`, `industries` (fixed list in `lib/taxonomy.ts`), `availability` (`Open to work` / `Open to freelance` / `Not looking`), `location`, `remote`, `links`.
+   - `linkedin` — the person's `linkedin.com/in/…` URL (asked for on /apply). `photo` (optional) — a headshot in `public/profiles/<slug>/`, e.g. saved from LinkedIn with their OK; shown on the map and in lists, initials otherwise.
+   - `state` (optional, US postal code like `"VA"`) — places the person on the homepage map. Without it they still list, under "Location not yet on the map".
+   - `specialties`, `industries` (fixed list in `lib/taxonomy.ts`; each maps to a homepage tier: Banking, Investing (asset management), Insurance, Finance (fintech)), `availability` (`Open to work` / `Open to freelance` / `Not looking`), `location`, `remote`, `links`.
    - `evidence` — 2–5 items of `{ url, tier: "A"|"B"|"C", finance, roleNote, lastChecked: "YYYY-MM-DD" or "", isLive }`.
    - `verifiedAt` — the decision date, `YYYY-MM-DD`.
    - `status` — `"admitted"` to list, `"lapsed"` to hide.
@@ -38,6 +40,14 @@ To preview the production build: `npx serve out` (or any static file server poin
 **Ordering and lapsing.** The directory lists admitted profiles newest `verifiedAt` first. A profile whose `verifiedAt` is more than 12 months + 30 days old is hidden automatically at the next build (and the build prints a warning) — set a new `verifiedAt` after re-verification, or set `status: "lapsed"`.
 
 **TODO placeholders.** Any string starting with `TODO` is a placeholder: it validates, renders as a red dashed TODO marker, is never linked, and is skipped by `check-links`. Admitted profiles with TODO evidence are exempt from the link rule until filled in — don't deploy publicly until `npm run validate` reports none.
+
+## Homepage explorer
+
+The homepage is a dark stage: a dot-matrix US map (`components/explorer/us-dot-map.tsx`) lit by the states where admitted people are based, and beside it a people panel (`panels.tsx`) with sector pills — All, Banking, Investing, Insurance, Finance. Picking a sector shows its header (blurb and US regulators), filters the list and lights only that sector on the map; clicking a state narrows the list to that state. The People / Jobs toggle is in place; Jobs is a placeholder until the job board lands. Filters live in the URL (`/?sector=banking&state=VA&view=jobs`).
+
+Sectors, their blurbs and their US regulators live in `SECTORS` in `lib/taxonomy.ts`. The map grid is generated once from `us-atlas` by `npm run build:map` into `lib/us-dots.json` (committed).
+
+**Display font.** Coconat (by Collletttivo, free) is self-hosted: put `Coconat-Regular.woff2` in `public/fonts/`. Until it's there, display titles fall back to Georgia.
 
 ## Deploy to Netlify (free tier)
 
@@ -53,12 +63,15 @@ The apply form posts to `/__forms.html` with JavaScript (after client-side valid
 ## Layout
 
 ```
-app/                  routes: / , /p/[slug] , /rubric , /apply , /apply/thanks
+app/                  / (explorer + register); (site)/ holds /p/[slug] , /rubric , /apply , /apply/thanks
+components/explorer/  tier stack, US dot map, people/jobs panels
+components/ui/        shadcn primitives (button, badge)
 components/           site chrome, badges, profile card/highlight, apply form
 content/profiles/     one JSON file per person — the whole database
 lib/schema.ts         zod profile schema (+ link rule for admitted profiles)
 lib/rubric.ts         the link-count rule, shared by build and /apply
-lib/taxonomy.ts       specialties, industries, availability, tiers
+lib/taxonomy.ts       specialties, industries, availability, evidence tiers, SECTORS
+lib/us-states.ts      state codes + FIPS; lib/us-dots.json is the generated map grid
 lib/profiles.ts       load + validate + sort + lapse logic
 scripts/              validate.ts, check-links.ts
 public/__forms.html   Netlify Forms detection
