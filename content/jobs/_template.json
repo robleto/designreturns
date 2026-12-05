@@ -1,0 +1,18 @@
+{
+  "slug": "example-bank-design-engineer",
+  "title": "Design Engineer, Design System",
+  "company": "Example Bank",
+  "companyUrl": "https://example.com",
+  "sector": "banking",
+  "state": "NC",
+  "location": "Charlotte, NC",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": { "min": 140000, "max": 180000, "period": "year" },
+  "summary": "Own the component library behind the consumer banking app and web, from Figma tokens to production React.",
+  "complianceNote": "Disclosures and rate displays ship as reviewed components, approved once with Legal.",
+  "specialties": ["Design systems", "Front-end"],
+  "applyUrl": "https://example.com/careers/design-engineer",
+  "postedAt": "2026-12-05",
+  "status": "open"
+}

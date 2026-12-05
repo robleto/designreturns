@@ -11,17 +11,32 @@ import { STATE_CODES, type StateCode } from "@/lib/us-states";
 import { SectorPanel } from "./panels";
 import { UsDotMap } from "./us-dot-map";
 
-export type ExplorerPerson = {
+/** Anything the map can pin: a person or a job. */
+export type MapItem = {
+  key: string;
+  state?: StateCode;
+  sectors: SectorId[];
+  initials: string;
+  photo?: string;
+};
+
+export type ExplorerPerson = MapItem & {
   slug: string;
   name: string;
   headline: string;
-  initials: string;
-  sectors: SectorId[];
-  state?: StateCode;
   availability: string;
   remote: boolean;
   linkedin?: string;
-  photo?: string;
+};
+
+export type ExplorerJob = MapItem & {
+  slug: string;
+  title: string;
+  company: string;
+  location: string;
+  workplace: string;
+  employment: string;
+  salary: string;
 };
 
 export type View = "people" | "jobs";
@@ -35,7 +50,7 @@ const isState = (v: string | null): v is StateCode => STATE_CODES.includes(v as 
  * sector header to light only that sector; pick a state to narrow the lists.
  * Filters live in the URL (?sector=banking&state=VA&view=jobs).
  */
-export function Explorer({ people }: { people: ExplorerPerson[] }) {
+export function Explorer({ people, jobs }: { people: ExplorerPerson[]; jobs: ExplorerJob[] }) {
   const [view, setView] = useState<View>("people");
   const [sector, setSector] = useState<SectorId | null>(null);
   const [state, setState] = useState<StateCode | null>(null);
@@ -58,10 +73,11 @@ export function Explorer({ people }: { people: ExplorerPerson[] }) {
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }, [sector, state, view]);
 
-  const onMap = useMemo(
-    () => (view === "jobs" ? [] : sector ? people.filter((p) => p.sectors.includes(sector)) : people),
-    [people, sector, view],
-  );
+  const onMap = useMemo<MapItem[]>(() => {
+    const items: MapItem[] = view === "jobs" ? jobs : people;
+    return sector ? items.filter((i) => i.sectors.includes(sector)) : items;
+  }, [people, jobs, sector, view]);
+  const jobStates = new Set(jobs.map((j) => j.state).filter(Boolean)).size;
   const placedStates = new Set(people.map((p) => p.state).filter(Boolean)).size;
 
   return (
@@ -90,7 +106,7 @@ export function Explorer({ people }: { people: ExplorerPerson[] }) {
               setState(null);
             }}
             peopleCount={people.length}
-            jobCount={0}
+            jobCount={jobs.length}
           />
           <Link
             href="/apply/"
@@ -111,12 +127,13 @@ export function Explorer({ people }: { people: ExplorerPerson[] }) {
           <p className="mt-2 text-small text-muted-foreground tabular">
             {view === "people"
               ? `${people.length} admitted · ${placedStates} ${placedStates === 1 ? "state" : "states"} · banking, investing, insurance and finance`
-              : "The job board opens soon"}
+              : `${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} · ${jobStates} ${jobStates === 1 ? "state" : "states"} · pay range on every listing`}
           </p>
           <div className="flex flex-1 items-center">
             <UsDotMap
               sector={sector}
-              people={onMap}
+              items={onMap}
+              noun={view === "jobs" ? ["open role", "open roles"] : ["person", "people"]}
               selected={state}
               onSelect={setState}
               emptyLabel={view === "jobs" ? "No open roles on the map yet." : "No one placed on the map yet."}
@@ -127,6 +144,7 @@ export function Explorer({ people }: { people: ExplorerPerson[] }) {
         <SectorPanel
           view={view}
           people={people}
+          jobs={jobs}
           sector={sector}
           state={state}
           onSector={setSector}

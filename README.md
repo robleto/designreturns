@@ -49,13 +49,27 @@ Sectors, their blurbs and their US regulators live in `SECTORS` in `lib/taxonomy
 
 **Display font.** Coconat (by Collletttivo, free) is self-hosted: put `Coconat-Regular.woff2` in `public/fonts/`. Until it's there, display titles fall back to Georgia.
 
+## Job board
+
+Same model as profiles: one JSON file per job in `content/jobs/`, validated with zod at build time, listed by commit.
+
+1. Read the submission in Netlify → Forms → `post-job` (from `/jobs/post/`).
+2. Copy `content/jobs/_template.json` to `content/jobs/<slug>.json` (file name = `slug`; files starting with `_` never load). Fill in:
+   - `sector` (`banking` / `investing` / `insurance` / `finance`), `state` (required unless `workplace` is `Remote (US)`), `location`, `workplace`, `employment`.
+   - `salary` — `{ min, max, period: "year" | "hour" }`. Required: no pay range, no listing.
+   - `summary` (≤ 280 chars), optional `complianceNote` (what ships through review), `specialties`, `applyUrl`, optional `logo` (`/jobs/<slug>/logo.png` in `public/`).
+   - `postedAt` (`YYYY-MM-DD`) and `status` (`open` / `closed`).
+3. `npm run build`, commit, push.
+
+Listings hide themselves 60 days after `postedAt` (the build prints a warning); set a new `postedAt` to re-post, or `status: "closed"` to end one early. Jobs show on the homepage (People / Jobs toggle), at `/jobs/` grouped by sector, and at `/jobs/<slug>/` with schema.org JobPosting data for search engines. Posting is free for now.
+
 ## Deploy to Netlify (free tier)
 
 `netlify.toml` already sets the build command (`npm run build`) and publish directory (`out`).
 
 1. Push this repo to GitHub.
 2. In Netlify: **Add new project → Import an existing project**, pick the repo. Settings come from `netlify.toml`.
-3. **Forms:** in Project configuration → Forms, enable form detection, then redeploy. Netlify registers the `apply` form from `public/__forms.html` (keep its field names in sync with `components/apply-form.tsx`). Spam: honeypot field `bot-field`; Netlify's Akismet filtering is on by default. Set up an email notification for new submissions under Forms → Form notifications.
+3. **Forms:** in Project configuration → Forms, enable form detection, then redeploy. Netlify registers the `apply` and `post-job` forms from `public/__forms.html` (keep its field names in sync with `components/apply-form.tsx` and `components/post-job-form.tsx`). Spam: honeypot field `bot-field`; Netlify's Akismet filtering is on by default. Set up an email notification for new submissions under Forms → Form notifications.
 4. **Domain:** Domain management → add `designreturns.com` and follow the DNS instructions.
 
 The apply form posts to `/__forms.html` with JavaScript (after client-side validation of the link rule) and falls back to a plain POST to `/apply/thanks/` without JavaScript. Submissions only work on Netlify — locally the form shows a "didn't send" message, which is expected.
@@ -68,11 +82,13 @@ components/explorer/  tier stack, US dot map, people/jobs panels
 components/ui/        shadcn primitives (button, badge)
 components/           site chrome, badges, profile card/highlight, apply form
 content/profiles/     one JSON file per person — the whole database
+content/jobs/         one JSON file per job (+ _template.json)
 lib/schema.ts         zod profile schema (+ link rule for admitted profiles)
 lib/rubric.ts         the link-count rule, shared by build and /apply
 lib/taxonomy.ts       specialties, industries, availability, evidence tiers, SECTORS
 lib/us-states.ts      state codes + FIPS; lib/us-dots.json is the generated map grid
 lib/profiles.ts       load + validate + sort + lapse logic
+lib/jobs.ts           job schema, loader, 60-day expiry, salary formatting
 scripts/              validate.ts, check-links.ts
 public/__forms.html   Netlify Forms detection
 ```

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/", label: "Explore" },
   { href: "/#register", label: "Directory" },
+  { href: "/jobs/", label: "Jobs" },
   { href: "/rubric/", label: "Rubric" },
 ];
 
@@ -75,6 +76,10 @@ export function SiteFooter() {
           {" · "}
           <Link href="/apply/" className="text-foreground">
             Apply
+          </Link>
+          {" · "}
+          <Link href="/jobs/post/" className="text-foreground">
+            Post a job
           </Link>
         </p>
       </Container>
