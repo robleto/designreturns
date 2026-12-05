@@ -1,35 +1,55 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/", label: "Directory" },
+  { href: "/", label: "Explore" },
+  { href: "/#register", label: "Directory" },
   { href: "/rubric/", label: "Rubric" },
-  { href: "/apply/", label: "Apply" },
 ];
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
+}
+
+/** Stacked-tiers mark: four isometric slabs, one per sector. */
+export function Mark({ className }: { className?: string }) {
+  const slab = (y: number, fill: string) => (
+    <path d={`M12 ${y} 22 ${y + 5} 12 ${y + 10} 2 ${y + 5}Z`} fill={fill} />
+  );
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6", className)}>
+      {slab(11, "var(--sector-finance, #1fc8e8)")}
+      {slab(8, "var(--sector-insurance, #f5a04a)")}
+      {slab(5, "var(--sector-investing, #7b5cf0)")}
+      {slab(2, "var(--sector-banking, #f2557f)")}
+    </svg>
+  );
+}
+
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <Link href="/" className={cn("flex items-center gap-2.5 no-underline", className)}>
+      <Mark />
+      <span className="font-display text-xl leading-none">Design Returns</span>
+    </Link>
+  );
 }
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-ink">
-      <Container className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 py-5">
-        <Link href="/" className="group flex items-baseline gap-3 no-underline">
-          <span className="font-serif text-[1.65rem] leading-none tracking-tight text-ink">
-            Design <em className="text-ledger">Returns</em>
-          </span>
-          <span className="hidden font-mono text-xs text-muted sm:inline">Register of design engineers · regulated industries</span>
-        </Link>
-        <nav aria-label="Primary">
-          <ul className="flex gap-6 text-sm">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-ink no-underline hover:underline">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/70">
+      <Container className="flex h-14 items-center justify-between gap-6">
+        <Wordmark />
+        <nav aria-label="Primary" className="flex items-center gap-1">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/apply/" className={buttonVariants({ size: "sm" })}>
+            Apply
+          </Link>
         </nav>
       </Container>
     </header>
@@ -38,18 +58,24 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-ink">
-      <Container className="grid gap-6 py-10 text-sm text-muted sm:grid-cols-3">
-        <p className="font-serif text-base text-ink">
-          Design <em className="text-ledger">Returns</em>
-        </p>
+    <footer className="mt-24 border-t">
+      <Container className="grid gap-6 py-10 text-small text-muted-foreground sm:grid-cols-3">
+        <div className="flex items-center gap-2.5 text-foreground">
+          <Mark className="size-5" />
+          <span className="font-display text-base">Design Returns</span>
+        </div>
         <p>
-          Listing is free, forever. Spotlight placement is editorial and never sold. No follower counts, anywhere.
+          US-first: banking, investing, insurance and finance. Listing is free, forever. Spotlight is editorial
+          and never sold.
         </p>
         <p className="sm:text-right">
-          <Link href="/rubric/" className="text-ink">Read the rubric</Link>
+          <Link href="/rubric/" className="text-foreground">
+            Read the rubric
+          </Link>
           {" · "}
-          <Link href="/apply/" className="text-ink">Apply</Link>
+          <Link href="/apply/" className="text-foreground">
+            Apply
+          </Link>
         </p>
       </Container>
     </footer>

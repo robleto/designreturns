@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AVAILABILITY, INDUSTRIES } from "./taxonomy";
 import { linkRuleProblems } from "./rubric";
+import { STATE_CODES } from "./us-states";
 
 /**
  * A placeholder that marks a value Greg still has to fill in. It must start
@@ -50,6 +51,12 @@ export const ProfileSchema = z
     industries: z.array(z.enum(INDUSTRIES)).min(1),
     availability: z.enum(AVAILABILITY),
     location: z.string().min(1),
+    /** US state (postal code) that places the person on the explorer map. Optional: unplaced people still list. */
+    state: z.enum(STATE_CODES).optional(),
+    /** Public LinkedIn profile. Shown on the map panel and profile page. */
+    linkedin: z.union([z.url({ hostname: /^(www\.)?linkedin\.com$/ }).regex(/linkedin\.com\/in\//, "Use a linkedin.com/in/… profile URL"), todo]).optional(),
+    /** Headshot in /public, e.g. /profiles/slug/photo.jpg (saved from LinkedIn with the person's OK). */
+    photo: imagePath.optional(),
     remote: z.boolean(),
     links: z.array(z.object({ label: z.string().min(1), url: urlOrTodo })),
     verifiedAt: isoDate,

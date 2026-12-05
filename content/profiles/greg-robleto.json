@@ -14,6 +14,7 @@
   "availability": "Open to freelance",
   "location": "TODO: city, state",
   "remote": true,
+  "linkedin": "TODO: https://www.linkedin.com/in/…",
   "links": [
     { "label": "Website", "url": "TODO: personal site URL" },
     { "label": "Poster shop", "url": "TODO: poster shop URL" }

@@ -22,17 +22,17 @@ type Row = { key: number; url: string; role: string; tier: Tier | ""; live: bool
 const emptyRow = (key: number): Row => ({ key, url: "", role: "", tier: "", live: false, finance: false });
 
 const field =
-  "mt-1.5 block w-full border border-ink/70 bg-white px-3 py-2.5 text-[0.95rem] text-ink placeholder:text-muted/80 focus:border-ink focus-visible:outline-2 focus-visible:outline-ledger";
+  "mt-1.5 block w-full rounded-md border border-input bg-transparent px-3 py-2 text-base text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm";
 const label = "block text-sm font-medium";
-const hint = "mt-1 text-sm text-muted";
+const hint = "mt-1 text-sm text-muted-foreground";
 
 function Fieldset({ legend, note, children }: { legend: string; note?: string; children: React.ReactNode }) {
   return (
-    <fieldset className="grid gap-6 border-t border-ink py-10 lg:grid-cols-12">
+    <fieldset className="grid gap-6 border-t border-border py-10 lg:grid-cols-12">
       <legend className="sr-only">{legend}</legend>
       <div aria-hidden="true" className="lg:col-span-4">
-        <p className="font-serif text-2xl tracking-tight">{legend}</p>
-        {note && <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">{note}</p>}
+        <p className="font-display text-2xl tracking-tight">{legend}</p>
+        {note && <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{note}</p>}
       </div>
       <div className="space-y-6 lg:col-span-8">{children}</div>
     </fieldset>
@@ -173,10 +173,25 @@ export function ApplyForm() {
             id={`${uid}-location`}
             name="location"
             required
-            placeholder="City, country"
+            placeholder="City, state"
             autoComplete="address-level2"
             className={field}
           />
+        </div>
+        <div>
+          <label htmlFor={`${uid}-linkedin`} className={label}>
+            LinkedIn
+          </label>
+          <input
+            id={`${uid}-linkedin`}
+            name="linkedin"
+            type="url"
+            required
+            pattern={"https://(www\\.)?linkedin\\.com/in/.+"}
+            placeholder="https://www.linkedin.com/in/your-name"
+            className={field}
+          />
+          <p className={hint}>Your profile photo and role history come from here when we build your listing.</p>
         </div>
       </Fieldset>
 
@@ -247,14 +262,14 @@ export function ApplyForm() {
       >
         <ol className="space-y-5">
           {rows.map((r, i) => (
-            <li key={r.key} className="border border-rule bg-white/50 p-4 sm:p-5">
+            <li key={r.key} className="rounded-xl border bg-card p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="font-mono text-xs text-muted">Link {i + 1}</p>
+                <p className="text-small text-muted-foreground">Link {i + 1}</p>
                 {rows.length > MIN_ROWS && (
                   <button
                     type="button"
                     onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))}
-                    className="text-sm text-muted underline underline-offset-2 hover:text-ink"
+                    className="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
                   >
                     Remove<span className="sr-only"> link {i + 1}</span>
                   </button>
@@ -348,18 +363,18 @@ export function ApplyForm() {
               setRows((rs) => [...rs, emptyRow(nextKey)]);
               setNextKey((k) => k + 1);
             }}
-            className="border border-ink px-4 py-2 text-sm hover:bg-ink hover:text-paper"
+            className="rounded-md border px-4 py-2 text-sm hover:bg-accent"
           >
             + Add another link
           </button>
         )}
-        <p className="font-mono text-xs text-muted tabular" aria-live="polite">
+        <p className="text-small text-muted-foreground tabular" aria-live="polite">
           {filled.length} of {MAX_ROWS} links filled · {filled.filter((r) => r.live).length} live ·{" "}
           {filled.filter((r) => r.tier === "A" || r.tier === "B").length} tier A/B
         </p>
       </Fieldset>
 
-      <div className="border-t border-ink py-10">
+      <div className="border-t border-border py-10">
         {errors.length > 0 && (
           <div
             ref={errorRef}
@@ -384,11 +399,11 @@ export function ApplyForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-ledger disabled:opacity-60"
+            className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-ledger disabled:opacity-60"
           >
             {status === "sending" ? "Sending…" : "Send application"}
           </button>
-          <p className="text-sm text-muted">A decision within 14 days, citing the rubric line it rests on.</p>
+          <p className="text-sm text-muted-foreground">A decision within 14 days, citing the rubric line it rests on.</p>
         </div>
       </div>
     </form>
