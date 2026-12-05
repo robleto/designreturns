@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * Design Returns — an editorial register, not a SaaS landing page.
+ * Paper, ink, hairline rules, a ledger green for verification and a navy for
+ * the finance qualifier. All text colors meet WCAG AA on --paper.
+ */
+@theme {
+  --color-paper: #f5f3ee;
+  --color-paper-deep: #ebe7de;
+  --color-ink: #15171b;
+  --color-muted: #555a61;   /* 6.3:1 on paper */
+  --color-rule: #d6d1c6;
+  --color-ledger: #1d4a38;  /* verified — 9.1:1 on paper */
+  --color-ledger-tint: #e3ebe5;
+  --color-navy: #1c3150;    /* finance qualifier — 11.8:1 on paper */
+  --color-navy-tint: #e2e7ef;
+  --color-alert: #8a2a1c;
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ledger);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ledger);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Faint ledger-paper ruling used behind highlights that have no image yet. */
+.ledger-ruling {
+  background-color: var(--color-paper-deep);
+  background-image:
+    linear-gradient(to right, transparent 2.75rem, rgb(29 74 56 / 0.25) 2.75rem, rgb(29 74 56 / 0.25) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 1.4rem, rgb(21 23 27 / 0.07) 1.4rem, rgb(21 23 27 / 0.07) calc(1.4rem + 1px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

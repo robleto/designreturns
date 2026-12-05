@@ -1,0 +1,65 @@
+# Design Returns
+
+**designreturns.com** — an evidence-based directory of design engineers and brand/marketing builders in finance and other regulated industries. Admission by evidence, not taste. Free to be listed, forever. Spotlight is editorial, never sold.
+
+Static Next.js (App Router, TypeScript, Tailwind v4). No database, no paid services: profiles are JSON files in this repo, validated with zod at build time; applications arrive through Netlify Forms.
+
+## Run locally
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+Other scripts:
+
+| Script | What it does |
+| --- | --- |
+| `npm run build` | Validates every profile, then builds the static site into `out/`. Fails on any invalid profile. |
+| `npm run validate` | Validates profiles only (fast). Prints how many TODO placeholders remain. |
+| `npm run check-links` | Requests every evidence, highlight and profile URL and prints the dead ones. Exits 1 if any are dead. Add `-- --write` to stamp `isLive` and `lastChecked` into the profile files. |
+| `npm run typecheck` | `tsc --noEmit` (run `npm run build` once first so Next generates route types). |
+
+To preview the production build: `npx serve out` (or any static file server pointed at `out/`).
+
+## Add a profile (admission = a commit)
+
+1. Read the application in Netlify → Forms → `apply`, and check it against `/rubric`.
+2. Create `content/profiles/<slug>.json`. The file name must equal the `slug`. Copy `greg-robleto.json` as a template.
+3. Fill every field:
+   - `highlight` — `{ title, url, outcome, image, imageAlt }`. Put the image in `public/profiles/<slug>/` and reference it as `/profiles/<slug>/highlight.jpg`; leave `image` as `""` to get the typographic plate instead.
+   - `specialties`, `industries` (fixed list in `lib/taxonomy.ts`), `availability` (`Open to work` / `Open to freelance` / `Not looking`), `location`, `remote`, `links`.
+   - `evidence` — 2–5 items of `{ url, tier: "A"|"B"|"C", finance, roleNote, lastChecked: "YYYY-MM-DD" or "", isLive }`.
+   - `verifiedAt` — the decision date, `YYYY-MM-DD`.
+   - `status` — `"admitted"` to list, `"lapsed"` to hide.
+4. `npm run check-links -- --write` to stamp live status, then `npm run build`. The build enforces the link rule for admitted profiles (2+ links, one live, one A/B; or 3 links if all C).
+5. Commit and push. Netlify redeploys.
+
+**Ordering and lapsing.** The directory lists admitted profiles newest `verifiedAt` first. A profile whose `verifiedAt` is more than 12 months + 30 days old is hidden automatically at the next build (and the build prints a warning) — set a new `verifiedAt` after re-verification, or set `status: "lapsed"`.
+
+**TODO placeholders.** Any string starting with `TODO` is a placeholder: it validates, renders as a red dashed TODO marker, is never linked, and is skipped by `check-links`. Admitted profiles with TODO evidence are exempt from the link rule until filled in — don't deploy publicly until `npm run validate` reports none.
+
+## Deploy to Netlify (free tier)
+
+`netlify.toml` already sets the build command (`npm run build`) and publish directory (`out`).
+
+1. Push this repo to GitHub.
+2. In Netlify: **Add new project → Import an existing project**, pick the repo. Settings come from `netlify.toml`.
+3. **Forms:** in Project configuration → Forms, enable form detection, then redeploy. Netlify registers the `apply` form from `public/__forms.html` (keep its field names in sync with `components/apply-form.tsx`). Spam: honeypot field `bot-field`; Netlify's Akismet filtering is on by default. Set up an email notification for new submissions under Forms → Form notifications.
+4. **Domain:** Domain management → add `designreturns.com` and follow the DNS instructions.
+
+The apply form posts to `/__forms.html` with JavaScript (after client-side validation of the link rule) and falls back to a plain POST to `/apply/thanks/` without JavaScript. Submissions only work on Netlify — locally the form shows a "didn't send" message, which is expected.
+
+## Layout
+
+```
+app/                  routes: / , /p/[slug] , /rubric , /apply , /apply/thanks
+components/           site chrome, badges, profile card/highlight, apply form
+content/profiles/     one JSON file per person — the whole database
+lib/schema.ts         zod profile schema (+ link rule for admitted profiles)
+lib/rubric.ts         the link-count rule, shared by build and /apply
+lib/taxonomy.ts       specialties, industries, availability, tiers
+lib/profiles.ts       load + validate + sort + lapse logic
+scripts/              validate.ts, check-links.ts
+public/__forms.html   Netlify Forms detection
+```

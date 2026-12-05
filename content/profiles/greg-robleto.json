@@ -1,0 +1,49 @@
+{
+  "name": "Greg Robleto",
+  "slug": "greg-robleto",
+  "headline": "Brand and design systems under compliance — 20 years at The Motley Fool and Motley Fool Asset Management",
+  "highlight": {
+    "title": "Motley Fool Asset Management design system",
+    "url": "TODO: public link to the shipped work (Storybook, site or case study)",
+    "outcome": "TODO: one-line outcome. Draft: a Storybook component library that made brand rules enforceable for a regulated fund marketer — design systems as governance.",
+    "image": "TODO: add /profiles/greg-robleto/highlight.jpg to public/ and point here",
+    "imageAlt": "TODO: describe the highlight image"
+  },
+  "specialties": ["Design systems", "Brand", "Marketing sites", "Front-end"],
+  "industries": ["Asset management", "Fintech"],
+  "availability": "Open to freelance",
+  "location": "TODO: city, state",
+  "remote": true,
+  "links": [
+    { "label": "Website", "url": "TODO: personal site URL" },
+    { "label": "Poster shop", "url": "TODO: poster shop URL" }
+  ],
+  "verifiedAt": "2026-12-05",
+  "status": "admitted",
+  "evidence": [
+    {
+      "url": "TODO: Storybook component library URL (public build or case study)",
+      "tier": "B",
+      "finance": true,
+      "roleNote": "TODO confirm — led design and build of the Storybook component library for Motley Fool Asset Management",
+      "lastChecked": "",
+      "isLive": false
+    },
+    {
+      "url": "TODO: enterprise rebrand case study or live brand site",
+      "tier": "C",
+      "finance": true,
+      "roleNote": "TODO confirm — led the enterprise rebrand through compliance review (brand under compliance)",
+      "lastChecked": "",
+      "isLive": false
+    },
+    {
+      "url": "TODO: a shipped app with real users",
+      "tier": "A",
+      "finance": false,
+      "roleNote": "TODO confirm — designs, builds and ships the app end to end",
+      "lastChecked": "",
+      "isLive": false
+    }
+  ]
+}
