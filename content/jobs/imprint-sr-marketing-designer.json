@@ -1,0 +1,32 @@
+{
+  "slug": "imprint-sr-marketing-designer",
+  "title": "Sr. Marketing Designer",
+  "company": "Imprint",
+  "companyUrl": "https://imprint.co",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Contract",
+  "salary": {
+    "min": 60,
+    "max": 70,
+    "period": "hour"
+  },
+  "summary": "We're looking for a talented, multi-disciplinary Designer to join Imprint's marketing team. Imprint powers co-branded credit card programs for 14+ retail, travel, and lifestyle partners, and this role is at the center of how those brands show up across every customer touchpoint.",
+  "specialties": [
+    "Marketing sites"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/imprint/8b9bee00-2a81-4872-93f9-e85b1f3cef07",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "imprint",
+    "key": "sr-marketing-designer",
+    "ids": [
+      "8b9bee00-2a81-4872-93f9-e85b1f3cef07"
+    ],
+    "publishedAt": "2026-08-10",
+    "syncedAt": "2026-12-05"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "rho-senior-product-designer",
+  "title": "Senior Product Designer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 160000,
+    "max": 220000,
+    "period": "year"
+  },
+  "summary": "As a Senior Product Designer at Rho, you will champion the craft of design to deliver experiences that are not only functional but thoughtfully refined.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/f4ece49b-3b53-4ffb-861f-9cc972c10b27",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "senior-product-designer",
+    "ids": [
+      "f4ece49b-3b53-4ffb-861f-9cc972c10b27"
+    ],
+    "publishedAt": "2025-10-12",
+    "syncedAt": "2026-12-05"
+  }
+}

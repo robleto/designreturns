@@ -1,0 +1,32 @@
+{
+  "slug": "coinbase-senior-product-designer-coinbase-one",
+  "title": "Senior Product Designer, Coinbase One",
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 180370,
+    "max": 212200,
+    "period": "year"
+  },
+  "summary": "Coinbase's Financial Services & Loyalty (FSL) team is building the products that make Coinbase the best place to deposit, hold, and grow your money. The Coinbase One (CB1) pillar owns our membership product with 1M+ paid subscribers.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.coinbase.com/careers/positions/8114474?gh_jid=8114474",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "coinbase",
+    "key": "senior-product-designer-coinbase-one",
+    "ids": [
+      "8114474"
+    ],
+    "publishedAt": "2026-08-07",
+    "syncedAt": "2026-12-05"
+  }
+}

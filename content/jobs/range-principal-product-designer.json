@@ -1,0 +1,33 @@
+{
+  "slug": "range-principal-product-designer",
+  "title": "Principal Product Designer",
+  "company": "Range",
+  "companyUrl": "https://www.range.com",
+  "sector": "investing",
+  "state": "VA",
+  "location": "McLean, VA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 100000,
+    "max": 200000,
+    "period": "year"
+  },
+  "summary": "Your designs and flows will be how this company makes strategic decisions. When you put something visual in front of the team, we move. Designers at Range are catalysts, creating momentum and moving ideas forward. We think big, but we ship small and incrementally.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/range/673419a5-c044-4c7b-a03c-a082c8204381",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "range",
+    "key": "principal-product-designer",
+    "ids": [
+      "673419a5-c044-4c7b-a03c-a082c8204381"
+    ],
+    "publishedAt": "2026-10-02",
+    "syncedAt": "2026-12-05"
+  }
+}

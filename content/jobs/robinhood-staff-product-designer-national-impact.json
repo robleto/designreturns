@@ -1,0 +1,33 @@
+{
+  "slug": "robinhood-staff-product-designer-national-impact",
+  "title": "Staff Product Designer, National Impact",
+  "company": "Robinhood",
+  "companyUrl": "https://robinhood.com",
+  "sector": "investing",
+  "state": "CA",
+  "location": "Menlo Park, CA · New York, NY",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 191000,
+    "max": 225000,
+    "period": "year"
+  },
+  "summary": "Build and maintain design systems and patterns that scale craft quality as the product line grows.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/7804648?t=gh_src=&gh_jid=7804648",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "robinhood",
+    "key": "staff-product-designer-national-impact",
+    "ids": [
+      "7804648"
+    ],
+    "publishedAt": "2026-05-06",
+    "syncedAt": "2026-12-05"
+  }
+}

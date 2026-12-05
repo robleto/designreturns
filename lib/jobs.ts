@@ -44,6 +44,28 @@ export const JobSchema = z
     applyUrl: httpUrl,
     postedAt: z.iso.date(),
     status: z.enum(["open", "closed"]),
+    /**
+     * Set by `npm run import-jobs` on jobs pulled from an employer's public
+     * job board. Hand-posted jobs have none. The importer only ever touches
+     * jobs that carry this, and never overwrites summary, complianceNote,
+     * specialties, sector or logo, so edits made in review stick.
+     */
+    source: z
+      .object({
+        ats: z.enum(["greenhouse", "ashby"]),
+        /** Employer id from content/employers.json. */
+        employer: z.string().min(1),
+        /** Normalized title: one listing per role, however many cities it's posted in. */
+        key: z.string().min(1),
+        /** The ATS posting ids merged into this listing. */
+        ids: z.array(z.string().min(1)).min(1),
+        /** When the employer first published the role. `postedAt` is when we first listed it. */
+        publishedAt: z.iso.date().optional(),
+        syncedAt: z.iso.date(),
+        /** Set when the posting left the employer's board; the importer closed it. */
+        removedAt: z.iso.date().optional(),
+      })
+      .optional(),
   })
   .superRefine((j, ctx) => {
     if (j.salary.max < j.salary.min) {

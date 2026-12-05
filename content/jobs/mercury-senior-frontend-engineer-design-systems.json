@@ -1,0 +1,34 @@
+{
+  "slug": "mercury-senior-frontend-engineer-design-systems",
+  "title": "Senior Frontend Engineer - Design Systems",
+  "company": "Mercury",
+  "companyUrl": "https://mercury.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "California · New York · Oregon · Remote",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 200700,
+    "max": 250900,
+    "period": "year"
+  },
+  "summary": "As a Senior Frontend Engineer on the Design Systems team, you will build and care for those patterns: the components and foundations that everything else at Mercury is built on. Done well, a single decision here makes every product team faster.",
+  "specialties": [
+    "Design systems",
+    "Front-end"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/mercury/jobs/6252006004",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "mercury",
+    "key": "senior-frontend-engineer-design-systems",
+    "ids": [
+      "6252006004"
+    ],
+    "publishedAt": "2026-11-06",
+    "syncedAt": "2026-12-05"
+  }
+}

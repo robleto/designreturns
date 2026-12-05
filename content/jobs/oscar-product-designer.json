@@ -1,0 +1,34 @@
+{
+  "slug": "oscar-product-designer",
+  "title": "Product Designer",
+  "company": "Oscar Health",
+  "companyUrl": "https://www.hioscar.com",
+  "sector": "insurance",
+  "state": "NY",
+  "location": "New York, NY · Los Angeles, CA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 123372,
+    "max": 161925,
+    "period": "year"
+  },
+  "summary": "This is a hands-on Product Designer role on Oscar’s Internal Tools team. You’ll work with Product, Engineering, Research, Data, and Network Operations to understand how people work across tools, then design, test, and ship improvements.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://oscarhealth.com/careers/jobs?gh_jid=7660215",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "oscar",
+    "key": "product-designer",
+    "ids": [
+      "7660215",
+      "7681404"
+    ],
+    "publishedAt": "2026-03-05",
+    "syncedAt": "2026-12-05"
+  }
+}

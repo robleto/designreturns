@@ -1,0 +1,33 @@
+{
+  "slug": "chime-product-designer-growth",
+  "title": "Product Designer, Growth",
+  "company": "Chime",
+  "companyUrl": "https://www.chime.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY · San Francisco, CA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 202000,
+    "max": 290000,
+    "period": "year"
+  },
+  "summary": "Opening a new financial account is a moment of trust. People want to know what they’re signing up for, why it’s worth their time, and what happens next.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/chime/jobs/8342899002?gh_jid=8342899002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "chime",
+    "key": "product-designer-growth",
+    "ids": [
+      "8342899002"
+    ],
+    "publishedAt": "2025-12-17",
+    "syncedAt": "2026-12-05"
+  }
+}

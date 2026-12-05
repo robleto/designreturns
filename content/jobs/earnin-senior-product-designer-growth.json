@@ -1,0 +1,33 @@
+{
+  "slug": "earnin-senior-product-designer-growth",
+  "title": "Senior Product Designer (Growth)",
+  "company": "EarnIn",
+  "companyUrl": "https://www.earnin.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "Mountain View, CA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 204957,
+    "max": 250503,
+    "period": "year"
+  },
+  "summary": "We're looking for a highly creative and self-motivated Senior Product Designer to join EarnIn's Growth team. Growth owns the parts of the product that bring members in and bring them back: acquisition, onboarding, referrals, and winbacks.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/earnin/jobs/8318884",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "earnin",
+    "key": "senior-product-designer-growth",
+    "ids": [
+      "8318884"
+    ],
+    "publishedAt": "2026-10-27",
+    "syncedAt": "2026-12-05"
+  }
+}

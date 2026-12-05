@@ -1,0 +1,34 @@
+{
+  "slug": "brex-staff-brand-designer-interactive",
+  "title": "Staff Brand Designer, Interactive",
+  "company": "Brex",
+  "companyUrl": "https://www.brex.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "San Francisco, CA · New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 187000,
+    "max": 234000,
+    "period": "year"
+  },
+  "summary": "This role will be based in our San Francisco, Seattle, or New York office. We are a hybrid environment that combines the energy and connections of being in the office with the benefits and flexibility of working from home.",
+  "specialties": [
+    "Brand"
+  ],
+  "applyUrl": "https://www.brex.com/careers/8782404002?gh_jid=8782404002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "brex",
+    "key": "staff-brand-designer-interactive",
+    "ids": [
+      "8782404002",
+      "8782407002"
+    ],
+    "publishedAt": "2026-09-03",
+    "syncedAt": "2026-12-05"
+  }
+}

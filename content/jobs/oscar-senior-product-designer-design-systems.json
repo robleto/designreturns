@@ -1,0 +1,37 @@
+{
+  "slug": "oscar-senior-product-designer-design-systems",
+  "title": "Senior Product Designer, Design Systems",
+  "company": "Oscar Health",
+  "companyUrl": "https://www.hioscar.com",
+  "sector": "insurance",
+  "state": "NY",
+  "location": "New York, NY · Los Angeles, CA · Boston, MA +1",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 149040,
+    "max": 195615,
+    "period": "year"
+  },
+  "summary": "You’ll own the design direction for the system behind Oscar’s internal tools. It powers products across claims, clinical care, and provider operations. Designers, engineers, product managers, and business teams use it to explore ideas and build products.",
+  "specialties": [
+    "Design systems",
+    "Product UI"
+  ],
+  "applyUrl": "https://oscarhealth.com/careers/jobs?gh_jid=8380138",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "oscar",
+    "key": "senior-product-designer-design-systems",
+    "ids": [
+      "8380138",
+      "8429954",
+      "8429968",
+      "8429971"
+    ],
+    "publishedAt": "2026-11-30",
+    "syncedAt": "2026-12-05"
+  }
+}

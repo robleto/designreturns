@@ -63,6 +63,16 @@ Same model as profiles: one JSON file per job in `content/jobs/`, validated with
 
 Listings hide themselves 60 days after `postedAt` (the build prints a warning); set a new `postedAt` to re-post, or `status: "closed"` to end one early. Jobs show on the homepage (People / Jobs toggle), at `/jobs/` grouped by sector, and at `/jobs/<slug>/` with schema.org JobPosting data for search engines. Posting is free for now.
 
+### Imported jobs
+
+`npm run import-jobs` pulls design roles from employers' public Greenhouse and Ashby boards (no keys, no scraping). Employers live in `content/employers.json`: `id`, `company`, `companyUrl`, `sector`, `ats` (`greenhouse` | `ashby`) and `board` (the token in `boards.greenhouse.io/<board>` or `jobs.ashbyhq.com/<board>`).
+
+- Design titles only (no recruiters, engineers, or interns), US only, and **no pay range, no listing**. Pay comes from the board's structured fields first, then the posting text. Stripe, for one, publishes ranges only on its own site, so its roles are skipped.
+- The same role posted in several cities becomes one listing. A new listing's `postedAt` is the day it was first imported, so the 60 days run from first listed here; the employer's own publish date is kept in `source.publishedAt`.
+- Imported jobs carry a `source` block. On re-sync the script refreshes title, location, pay and apply link, and **keeps** `summary`, `complianceNote`, `specialties`, `sector` and `logo`. Edit those freely. Roles that leave the employer's board are closed (and reopened if they come back). Hand-posted jobs are never touched.
+- `--dry-run` writes nothing, `--only=ramp,brex` limits the run, and `--report=file.md` writes the summary.
+- `.github/workflows/import-jobs.yml` runs it daily and opens or updates one PR (`bot/job-sync`) for review: rewrite the drafted summaries, check specialties, add a `complianceNote`, then merge. Turn on Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" first.
+
 ## Deploy to Netlify (free tier)
 
 `netlify.toml` already sets the build command (`npm run build`) and publish directory (`out`).
@@ -83,12 +93,13 @@ components/ui/        shadcn primitives (button, badge)
 components/           site chrome, badges, profile card/highlight, apply form
 content/profiles/     one JSON file per person — the whole database
 content/jobs/         one JSON file per job (+ _template.json)
+content/employers.json employer boards for npm run import-jobs
 lib/schema.ts         zod profile schema (+ link rule for admitted profiles)
 lib/rubric.ts         the link-count rule, shared by build and /apply
 lib/taxonomy.ts       specialties, industries, availability, evidence tiers, SECTORS
 lib/us-states.ts      state codes + FIPS; lib/us-dots.json is the generated map grid
 lib/profiles.ts       load + validate + sort + lapse logic
 lib/jobs.ts           job schema, loader, 60-day expiry, salary formatting
-scripts/              validate.ts, check-links.ts
+scripts/              validate.ts, check-links.ts, import-jobs.ts
 public/__forms.html   Netlify Forms detection
 ```

@@ -1,0 +1,33 @@
+{
+  "slug": "alloy-senior-product-designer",
+  "title": "Senior Product Designer",
+  "company": "Alloy",
+  "companyUrl": "https://www.alloy.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York City",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 165000,
+    "max": 215000,
+    "period": "year"
+  },
+  "summary": "Design at Alloy decides which problems are worth solving and then solves them. Product Designers own the end-to-end jobs our customers hire Alloy to do, like building and testing fraud policies, investigating cases, and responding to sudden fraud attacks, even when those jobs…",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.alloy.com/about/jobs/detail?gh_jid=8903977002&gh_jid=8903977002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "alloy",
+    "key": "senior-product-designer",
+    "ids": [
+      "8903977002"
+    ],
+    "publishedAt": "2026-10-20",
+    "syncedAt": "2026-12-05"
+  }
+}

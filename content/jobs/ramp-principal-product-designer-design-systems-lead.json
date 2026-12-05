@@ -1,0 +1,34 @@
+{
+  "slug": "ramp-principal-product-designer-design-systems-lead",
+  "title": "Principal Product Designer, Design Systems Lead",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY · San Francisco, CA · Remote (US)",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 280000,
+    "max": 385000,
+    "period": "year"
+  },
+  "summary": "We’re looking for a Design Systems Lead to build that judgment into the foundations of Ramp.",
+  "specialties": [
+    "Design systems",
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/baa94095-c976-46d0-8d18-25a951950714",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "principal-product-designer-design-systems-lead",
+    "ids": [
+      "baa94095-c976-46d0-8d18-25a951950714"
+    ],
+    "publishedAt": "2026-09-30",
+    "syncedAt": "2026-12-05"
+  }
+}

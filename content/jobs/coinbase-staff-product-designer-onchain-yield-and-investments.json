@@ -1,0 +1,32 @@
+{
+  "slug": "coinbase-staff-product-designer-onchain-yield-and-investments",
+  "title": "Staff Product Designer, Onchain Yield & Investments",
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 207485,
+    "max": 244100,
+    "period": "year"
+  },
+  "summary": "Own the design vision and strategy for onchain Yield & Investments, connecting lending, borrowing, earning, and shared foundations into one cohesive customer experience.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.coinbase.com/careers/positions/8397873?gh_jid=8397873",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "coinbase",
+    "key": "staff-product-designer-onchain-yield-and-investments",
+    "ids": [
+      "8397873"
+    ],
+    "publishedAt": "2026-11-18",
+    "syncedAt": "2026-12-05"
+  }
+}

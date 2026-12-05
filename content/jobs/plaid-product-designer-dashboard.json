@@ -1,0 +1,33 @@
+{
+  "slug": "plaid-product-designer-dashboard",
+  "title": "Product Designer - Dashboard",
+  "company": "Plaid",
+  "companyUrl": "https://plaid.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "San Francisco HQ · Seattle Office · New York City Office",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 164400,
+    "max": 210300,
+    "period": "year"
+  },
+  "summary": "We’re looking for a Product Designer to help design and ship high-quality experiences across Plaid Dashboard. You’ll work closely with product managers, engineers, and other designers on features that help customers configure products, understand activity, manage workflows, and…",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/plaid/7b3df21a-1475-4d00-abe1-acf5d5b8844c",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "plaid",
+    "key": "product-designer-dashboard",
+    "ids": [
+      "7b3df21a-1475-4d00-abe1-acf5d5b8844c"
+    ],
+    "publishedAt": "2026-10-23",
+    "syncedAt": "2026-12-05"
+  }
+}

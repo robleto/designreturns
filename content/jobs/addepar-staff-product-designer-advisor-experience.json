@@ -1,0 +1,33 @@
+{
+  "slug": "addepar-staff-product-designer-advisor-experience",
+  "title": "Staff Product Designer, Advisor Experience",
+  "company": "Addepar",
+  "companyUrl": "https://addepar.com",
+  "sector": "investing",
+  "state": "NY",
+  "location": "New York, NY",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 172000,
+    "max": 215000,
+    "period": "year"
+  },
+  "summary": "We're looking for a Staff Product Designer to help define the Advisor Experience for Registered Investment Advisors (RIAs). Advisors own the client relationship, and what we build helps them engage, retain, and serve their clients on web and mobile.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/addepar1/jobs/8951132002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "addepar",
+    "key": "staff-product-designer-advisor-experience",
+    "ids": [
+      "8951132002"
+    ],
+    "publishedAt": "2026-11-20",
+    "syncedAt": "2026-12-05"
+  }
+}

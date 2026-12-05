@@ -1,0 +1,32 @@
+{
+  "slug": "coinbase-senior-product-designer-platform",
+  "title": "Senior Product Designer, Platform",
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 180370,
+    "max": 212200,
+    "period": "year"
+  },
+  "summary": "As a Senior Product Designer, you'll independently define the problem space for these often-ambiguous, engineer-facing tools, using research and usage data to shape a roadmap that doesn't yet exist, and lead design end-to-end from discovery through launch.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.coinbase.com/careers/positions/8280149?gh_jid=8280149",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "coinbase",
+    "key": "senior-product-designer-platform",
+    "ids": [
+      "8280149"
+    ],
+    "publishedAt": "2026-10-14",
+    "syncedAt": "2026-12-05"
+  }
+}

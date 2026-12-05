@@ -1,0 +1,33 @@
+{
+  "slug": "robinhood-senior-content-designer",
+  "title": "Senior Content Designer",
+  "company": "Robinhood",
+  "companyUrl": "https://robinhood.com",
+  "sector": "investing",
+  "state": "IL",
+  "location": "Chicago, IL",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 82056,
+    "max": 150000,
+    "period": "year"
+  },
+  "summary": "We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact.",
+  "specialties": [
+    "Content design"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/8220730?t=gh_src=&gh_jid=8220730",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "robinhood",
+    "key": "senior-content-designer",
+    "ids": [
+      "8220730"
+    ],
+    "publishedAt": "2026-09-21",
+    "syncedAt": "2026-12-05"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-staff-web-designer",
+  "title": "Staff Web Designer",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 132000,
+    "max": 181000,
+    "period": "year"
+  },
+  "summary": "You’ll own the design of major pages on ramp.com, from an early product demo to the page a customer opens on their phone. Bring a working prototype into the conversation while the story can still change.",
+  "specialties": [
+    "Marketing sites"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/0f820e50-5036-4f16-afb3-e944e524242d",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "staff-web-designer",
+    "ids": [
+      "0f820e50-5036-4f16-afb3-e944e524242d"
+    ],
+    "publishedAt": "2026-12-04",
+    "syncedAt": "2026-12-05"
+  }
+}

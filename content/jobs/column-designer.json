@@ -1,0 +1,33 @@
+{
+  "slug": "column-designer",
+  "title": "Designer",
+  "company": "Column",
+  "companyUrl": "https://column.com",
+  "sector": "banking",
+  "state": "CA",
+  "location": "San Francisco, CA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 140000,
+    "max": 200000,
+    "period": "year"
+  },
+  "summary": "We’re hiring a Designer to work across everything Column puts into the world: our website, product launches, dashboard, developer docs, videos, events, merch, and more.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/column/1525b9e8-07e7-4b5b-b25b-648ab43e875c",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "column",
+    "key": "designer",
+    "ids": [
+      "1525b9e8-07e7-4b5b-b25b-648ab43e875c"
+    ],
+    "publishedAt": "2026-11-19",
+    "syncedAt": "2026-12-05"
+  }
+}

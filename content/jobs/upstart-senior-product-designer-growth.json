@@ -1,0 +1,32 @@
+{
+  "slug": "upstart-senior-product-designer-growth",
+  "title": "Senior Product Designer, Growth",
+  "company": "Upstart",
+  "companyUrl": "https://www.upstart.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 162100,
+    "max": 224500,
+    "period": "year"
+  },
+  "summary": "As a Senior Product Designer at Upstart, you will deliver new features and improve existing experiences across the borrower journey with a focus on growth, defining how borrowers apply, verify, and compare their loan options.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://careers.upstart.com/jobs?gh_jid=8415529",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "upstart",
+    "key": "senior-product-designer-growth",
+    "ids": [
+      "8415529"
+    ],
+    "publishedAt": "2026-11-24",
+    "syncedAt": "2026-12-05"
+  }
+}

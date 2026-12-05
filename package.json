@@ -8,7 +8,8 @@
     "validate": "tsx scripts/validate.ts",
     "check-links": "tsx scripts/check-links.ts",
     "typecheck": "tsc --noEmit",
-    "build:map": "tsx scripts/build-us-dots.ts"
+    "build:map": "tsx scripts/build-us-dots.ts",
+    "import-jobs": "tsx scripts/import-jobs.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

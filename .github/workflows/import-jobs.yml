@@ -1,0 +1,74 @@
+# Daily: pull design roles from employers' Greenhouse and Ashby boards into
+# content/jobs and open (or update) one PR for review. Nothing lists until
+# that PR is merged, the same as every other job.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests".
+name: Import jobs
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # 06:17 ET
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: import-jobs
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: bot/job-sync
+      GH_TOKEN: ${{ github.token }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sync branch is merged with main below
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Start from the open sync PR's branch if there is one, so reviewer
+      # edits made on it (summaries, compliance notes) are kept.
+      - name: Check out existing sync branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "$BRANCH"
+            git switch -c "$BRANCH" FETCH_HEAD
+            git merge --no-edit "origin/$BASE" || {
+              git merge --abort; git switch -C "$BRANCH" "origin/$BASE"
+            }
+          else
+            git switch -c "$BRANCH"
+          fi
+
+      - run: npm run import-jobs -- --report=sync-report.md
+
+      - run: npm run validate
+
+      - name: Commit and open PR
+        run: |
+          git add content/jobs
+          if git diff --cached --quiet; then
+            echo "No job changes."
+            exit 0
+          fi
+          git commit -m "jobs: sync from employer boards ($(date -u +%F))"
+          git push --force-with-lease origin "$BRANCH"
+          if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr comment "$BRANCH" --body-file sync-report.md
+          else
+            gh pr create --head "$BRANCH" --title "Job sync from employer boards" --body-file sync-report.md
+          fi

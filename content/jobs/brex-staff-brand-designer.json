@@ -1,0 +1,34 @@
+{
+  "slug": "brex-staff-brand-designer",
+  "title": "Staff Brand Designer",
+  "company": "Brex",
+  "companyUrl": "https://www.brex.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "San Francisco, CA · New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 187000,
+    "max": 234000,
+    "period": "year"
+  },
+  "summary": "Your role will be to drive the evolution of Brex's brand identity system, pushing our visual language forward while maintaining cohesion across all touch points.",
+  "specialties": [
+    "Brand"
+  ],
+  "applyUrl": "https://www.brex.com/careers/8782403002?gh_jid=8782403002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "brex",
+    "key": "staff-brand-designer",
+    "ids": [
+      "8782403002",
+      "8782405002"
+    ],
+    "publishedAt": "2026-09-03",
+    "syncedAt": "2026-12-05"
+  }
+}
