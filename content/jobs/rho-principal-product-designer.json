@@ -1,0 +1,33 @@
+{
+  "slug": "rho-principal-product-designer",
+  "title": "Principal Product Designer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 250000,
+    "max": 330000,
+    "period": "year"
+  },
+  "summary": "As a Principal Product Designer at Rho, you will champion the craft of design to deliver experiences that are not only functional but thoughtfully refined.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/6b281078-b577-4b6c-8236-b9abe1de0fc0",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "principal-product-designer",
+    "ids": [
+      "6b281078-b577-4b6c-8236-b9abe1de0fc0"
+    ],
+    "publishedAt": "2025-10-12",
+    "syncedAt": "2026-12-05"
+  }
+}

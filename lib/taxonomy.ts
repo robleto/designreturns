@@ -85,3 +85,10 @@ export type SectorId = (typeof SECTORS)[number]["id"];
 export function sectorsFor(industries: readonly string[]): SectorId[] {
   return SECTORS.filter((s) => s.industries.some((i) => industries.includes(i))).map((s) => s.id);
 }
+
+/** Job board vocabularies. */
+export const WORKPLACE = ["On-site", "Hybrid", "Remote (US)"] as const;
+export const EMPLOYMENT = ["Full-time", "Contract", "Part-time"] as const;
+
+/** Days a job stays listed after `postedAt` unless re-posted. */
+export const JOB_LISTING_DAYS = 60;

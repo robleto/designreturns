@@ -4,7 +4,7 @@ import { memo, useMemo } from "react";
 import map from "@/lib/us-dots.json";
 import { SECTORS, type SectorId } from "@/lib/taxonomy";
 import { US_STATES, type StateCode } from "@/lib/us-states";
-import type { ExplorerPerson } from "./explorer";
+import type { MapItem } from "./explorer";
 
 const STATES = map.states as StateCode[];
 const DOTS = map.dots as [number, number, number][];
@@ -42,7 +42,7 @@ const Dots = memo(function Dots({
 });
 
 /** Which sector colours a state: the filter if set, else the most common one there. */
-function dominant(list: ExplorerPerson[], sector: SectorId | null): SectorId {
+function dominant(list: MapItem[], sector: SectorId | null): SectorId {
   if (sector) return sector;
   const tally = new Map<SectorId, number>();
   for (const p of list) for (const s of p.sectors) tally.set(s, (tally.get(s) ?? 0) + 1);
@@ -51,27 +51,30 @@ function dominant(list: ExplorerPerson[], sector: SectorId | null): SectorId {
 
 /**
  * Digital display of the US: a dot grid in Albers USA (Alaska and Hawaii
- * inset), lit by state where admitted people are based. Click a state's dots
+ * inset), lit by state where admitted people (or open jobs) are. Click a state's dots
  * or its marker to narrow the panel to that state.
  */
 export function UsDotMap({
   sector,
-  people,
+  items,
+  noun,
   selected,
   onSelect,
   emptyLabel,
 }: {
   sector: SectorId | null;
-  people: ExplorerPerson[];
+  items: MapItem[];
+  /** [singular, plural] for labels, e.g. ["person", "people"] */
+  noun: [string, string];
   selected: StateCode | null;
   onSelect: (s: StateCode | null) => void;
   emptyLabel: string;
 }) {
   const byState = useMemo(() => {
-    const m = new Map<StateCode, ExplorerPerson[]>();
-    for (const p of people) if (p.state) m.set(p.state, [...(m.get(p.state) ?? []), p]);
+    const m = new Map<StateCode, MapItem[]>();
+    for (const p of items) if (p.state) m.set(p.state, [...(m.get(p.state) ?? []), p]);
     return m;
-  }, [people]);
+  }, [items]);
   const colors = useMemo(
     () => new Map([...byState].map(([code, list]) => [code, dominant(list, sector)] as const)),
     [byState, sector],
@@ -83,7 +86,7 @@ export function UsDotMap({
         viewBox={`0 0 ${map.width} ${map.height}`}
         className="w-full"
         role="img"
-        aria-label={`Map of the United States. ${byState.size} state${byState.size === 1 ? "" : "s"} with people listed.`}
+        aria-label={`Map of the United States. ${byState.size} state${byState.size === 1 ? "" : "s"} with ${noun[1]} listed.`}
         onClick={(e) => {
           const code = (e.target as Element).getAttribute("data-state") as StateCode | null;
           if (code && byState.has(code)) onSelect(code === selected ? null : code);
@@ -129,7 +132,7 @@ export function UsDotMap({
               role="button"
               tabIndex={0}
               aria-pressed={sel}
-              aria-label={`${US_STATES[code].name}: ${list.length} ${list.length === 1 ? "person" : "people"}`}
+              aria-label={`${US_STATES[code].name}: ${list.length} ${list.length === 1 ? noun[0] : noun[1]}`}
               transform={`translate(${a.x} ${a.y}) scale(1.7) translate(${-a.x} ${-a.y})`}
               className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-white"
               onClick={(e) => {
@@ -159,7 +162,7 @@ export function UsDotMap({
                 const x = a.x - shown.length * 9 + 9 + i * 18;
                 const color = `var(--sector-${sector ?? p.sectors[0] ?? "finance"})`;
                 return (
-                  <g key={p.slug}>
+                  <g key={p.key}>
                     <circle cx={x} cy={a.y - 32} r="10" fill={color} stroke={MARKER} strokeWidth="1.5" />
                     {p.photo ? (
                       <image

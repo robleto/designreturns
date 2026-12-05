@@ -1,0 +1,33 @@
+{
+  "slug": "mercury-senior-product-designer-cards-and-credit",
+  "title": "Senior Product Designer - Cards & Credit",
+  "company": "Mercury",
+  "companyUrl": "https://mercury.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "California · New York · Oregon · Remote",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 189000,
+    "max": 236200,
+    "period": "year"
+  },
+  "summary": "We’re looking for a Senior Product Designer to join our Cards & Credit team. You’ll tackle complex product problems, question inherited assumptions, and shape experiences that help startups spend less time banking and more time building.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/mercury/jobs/6143552004",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "mercury",
+    "key": "senior-product-designer-cards-and-credit",
+    "ids": [
+      "6143552004"
+    ],
+    "publishedAt": "2026-08-14",
+    "syncedAt": "2026-12-05"
+  }
+}

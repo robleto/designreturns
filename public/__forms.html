@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   Netlify Forms detection file. Netlify parses this at deploy time to register
-  the "apply" form and its fields; the real form lives at /apply/ and posts here
-  with fetch. Keep these field names in sync with components/apply-form.tsx.
+  the "apply" and "post-job" forms and their fields; the real forms live at /apply/ and /jobs/post/ and posts here
+  with fetch. Keep these field names in sync with components/apply-form.tsx and components/post-job-form.tsx.
   Do not link to this page.
 -->
 <html lang="en">
@@ -45,6 +45,27 @@
     <input type="text" name="evidence_5_tier" />
     <input type="text" name="evidence_5_live" />
     <input type="text" name="evidence_5_finance" />
+  </form>
+  <form name="post-job" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="post-job" />
+    <input type="text" name="bot-field" />
+    <input type="text" name="company" />
+    <input type="text" name="company_url" />
+    <input type="text" name="sector" />
+    <input type="text" name="title" />
+    <input type="text" name="workplace" />
+    <input type="text" name="employment" />
+    <input type="text" name="location" />
+    <input type="text" name="state" />
+    <input type="text" name="salary_min" />
+    <input type="text" name="salary_max" />
+    <input type="text" name="salary_period" />
+    <input type="text" name="summary" />
+    <input type="text" name="compliance_note" />
+    <input type="text" name="specialties" />
+    <input type="text" name="apply_url" />
+    <input type="text" name="contact_name" />
+    <input type="text" name="contact_email" />
   </form>
 </body>
 </html>

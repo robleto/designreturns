@@ -1,0 +1,32 @@
+{
+  "slug": "addepar-creative-designer",
+  "title": "Creative Designer",
+  "company": "Addepar",
+  "companyUrl": "https://addepar.com",
+  "sector": "investing",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 112000,
+    "max": 140000,
+    "period": "year"
+  },
+  "summary": "We are looking for a Creative Designer to help shape how Addepar shows up visually at every touchpoint, from social media and product launches to sales materials, events, out-of-home campaigns, swag and more.",
+  "specialties": [
+    "Brand"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/addepar1/jobs/8959984002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "addepar",
+    "key": "creative-designer",
+    "ids": [
+      "8959984002"
+    ],
+    "publishedAt": "2026-11-30",
+    "syncedAt": "2026-12-05"
+  }
+}

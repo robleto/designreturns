@@ -1,0 +1,33 @@
+{
+  "slug": "imprint-staff-product-designer",
+  "title": "Staff Product Designer",
+  "company": "Imprint",
+  "companyUrl": "https://imprint.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York City",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 190000,
+    "max": 250000,
+    "period": "year"
+  },
+  "summary": "As a staff product designer, you'll shape the future of Imprint's member experiences, leading complex product initiatives from discovery through execution.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/imprint/76c46036-f731-45b2-be2d-7a635698d701",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "imprint",
+    "key": "staff-product-designer",
+    "ids": [
+      "76c46036-f731-45b2-be2d-7a635698d701"
+    ],
+    "publishedAt": "2026-10-13",
+    "syncedAt": "2026-12-05"
+  }
+}

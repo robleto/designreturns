@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Explorer, type ExplorerPerson } from "@/components/explorer/explorer";
+import { Explorer, type ExplorerJob, type ExplorerPerson } from "@/components/explorer/explorer";
 import { ProfileCard } from "@/components/profile-parts";
 import { Container, SiteFooter } from "@/components/site-chrome";
 import { buttonVariants } from "@/components/ui/button";
 import { getListedProfiles } from "@/lib/profiles";
-import { isTodo } from "@/lib/format";
+import { initials, isTodo } from "@/lib/format";
+import { formatSalary, getListedJobs } from "@/lib/jobs";
 import { sectorsFor } from "@/lib/taxonomy";
 
 const TERMS = [
@@ -25,20 +26,12 @@ const TERMS = [
   },
 ];
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
 export default function Home() {
   const profiles = getListedProfiles();
 
   // Only what the explorer needs crosses to the client.
   const people: ExplorerPerson[] = profiles.map((p) => ({
+    key: p.slug,
     slug: p.slug,
     name: p.name,
     headline: p.headline,
@@ -51,10 +44,25 @@ export default function Home() {
     photo: p.photo && !isTodo(p.photo) ? p.photo : undefined,
   }));
 
+  const jobs: ExplorerJob[] = getListedJobs().map((j) => ({
+    key: j.slug,
+    slug: j.slug,
+    title: j.title,
+    company: j.company,
+    initials: initials(j.company),
+    photo: j.logo,
+    sectors: [j.sector],
+    state: j.state,
+    location: j.location,
+    workplace: j.workplace,
+    employment: j.employment,
+    salary: formatSalary(j.salary),
+  }));
+
   return (
     <>
       <main id="main" className="flex-1">
-        <Explorer people={people} />
+        <Explorer people={people} jobs={jobs} />
 
         <section aria-label="How the register works" className="border-b">
           <Container>

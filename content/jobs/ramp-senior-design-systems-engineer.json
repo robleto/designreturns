@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-senior-design-systems-engineer",
+  "title": "Senior Design Systems Engineer",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "Remote (US) · San Francisco, CA · New York, NY",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 188000,
+    "max": 259250,
+    "period": "year"
+  },
+  "summary": "We’re hiring a Design Systems Engineer to be one of the few engineers building the components that every Ramp product team uses — the person who makes our design system real in code.",
+  "specialties": [
+    "Design systems"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/b7fd55f4-6c5a-42f5-be04-aa09a4d5b7a9",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "senior-design-systems-engineer",
+    "ids": [
+      "b7fd55f4-6c5a-42f5-be04-aa09a4d5b7a9"
+    ],
+    "publishedAt": "2026-11-12",
+    "syncedAt": "2026-12-05"
+  }
+}

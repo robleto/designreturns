@@ -1,0 +1,32 @@
+{
+  "slug": "coinbase-senior-product-designer-developer-foundations",
+  "title": "Senior Product Designer, Developer Foundations",
+  "company": "Coinbase",
+  "companyUrl": "https://www.coinbase.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 180370,
+    "max": 212200,
+    "period": "year"
+  },
+  "summary": "Build and maintain design specs, prototypes, and interaction patterns in Figma that serve as the source of truth for engineering delivery.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.coinbase.com/careers/positions/8301285?gh_jid=8301285",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "coinbase",
+    "key": "senior-product-designer-developer-foundations",
+    "ids": [
+      "8301285"
+    ],
+    "publishedAt": "2026-10-19",
+    "syncedAt": "2026-12-05"
+  }
+}

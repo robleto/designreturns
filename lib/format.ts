@@ -30,4 +30,15 @@ export function displayUrl(url: string): string {
   }
 }
 
+/** "Greg Robleto" → "GR"; "Example Bank" → "EB" */
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
 export { isTodo };

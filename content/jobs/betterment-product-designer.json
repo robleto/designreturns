@@ -1,0 +1,33 @@
+{
+  "slug": "betterment-product-designer",
+  "title": "Product Designer",
+  "company": "Betterment",
+  "companyUrl": "https://www.betterment.com",
+  "sector": "investing",
+  "state": "NY",
+  "location": "Betterment HQ - New York City",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 120000,
+    "max": 140000,
+    "period": "year"
+  },
+  "summary": "At Betterment, we hire designers who are passionate about personal finance, and building intuitive, delightful experiences for customers to manage their money.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.betterment.com/careers/current-openings/job?gh_jid=8278414&gh_jid=8278414",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "betterment",
+    "key": "product-designer",
+    "ids": [
+      "8278414"
+    ],
+    "publishedAt": "2026-10-23",
+    "syncedAt": "2026-12-05"
+  }
+}

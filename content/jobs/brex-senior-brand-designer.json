@@ -1,0 +1,34 @@
+{
+  "slug": "brex-senior-brand-designer",
+  "title": "Senior Brand Designer",
+  "company": "Brex",
+  "companyUrl": "https://www.brex.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY · San Francisco, CA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 147000,
+    "max": 187000,
+    "period": "year"
+  },
+  "summary": "This role will be based in our San Francisco, Seattle, or New York office. We are a hybrid environment that combines the energy and connections of being in the office with the benefits and flexibility of working from home.",
+  "specialties": [
+    "Brand"
+  ],
+  "applyUrl": "https://www.brex.com/careers/8782440002?gh_jid=8782440002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "brex",
+    "key": "senior-brand-designer",
+    "ids": [
+      "8782440002",
+      "8782450002"
+    ],
+    "publishedAt": "2026-09-03",
+    "syncedAt": "2026-12-05"
+  }
+}

@@ -5,7 +5,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SECTORS, type SectorId } from "@/lib/taxonomy";
 import { US_STATES, type StateCode } from "@/lib/us-states";
-import type { ExplorerPerson, View } from "./explorer";
+import type { ExplorerJob, ExplorerPerson, View } from "./explorer";
 
 /**
  * Right-hand panel: sector pills on top (All, Banking, Investing, Insurance,
@@ -15,6 +15,7 @@ import type { ExplorerPerson, View } from "./explorer";
 export function SectorPanel({
   view,
   people,
+  jobs,
   sector,
   state,
   onSector,
@@ -22,13 +23,15 @@ export function SectorPanel({
 }: {
   view: View;
   people: ExplorerPerson[];
+  jobs: ExplorerJob[];
   sector: SectorId | null;
   state: StateCode | null;
   onSector: (id: SectorId | null) => void;
   onClearState: () => void;
 }) {
-  const here = state ? people.filter((p) => p.state === state) : people;
-  const list = view === "jobs" ? [] : sector ? here.filter((p) => p.sectors.includes(sector)) : here;
+  const narrow = <T extends ExplorerPerson | ExplorerJob>(items: T[]) =>
+    items.filter((i) => (!state || i.state === state) && (!sector || i.sectors.includes(sector)));
+  const list = view === "jobs" ? narrow(jobs) : narrow(people);
   const current = SECTORS.find((s) => s.id === sector);
   const noun = view === "people" ? (list.length === 1 ? "person" : "people") : "open roles";
 
@@ -84,14 +87,22 @@ export function SectorPanel({
       <div className="min-h-0 overflow-y-auto p-2 pt-0">
         {list.length > 0 ? (
           <ul className="space-y-0.5">
-            {list.map((p) => (
-              <PersonRow key={p.slug} p={p} sectorId={sector ?? p.sectors[0] ?? "finance"} />
-            ))}
+            {view === "jobs"
+              ? (list as ExplorerJob[]).map((j) => <JobRow key={j.slug} j={j} />)
+              : (list as ExplorerPerson[]).map((p) => (
+                  <PersonRow key={p.slug} p={p} sectorId={sector ?? p.sectors[0] ?? "finance"} />
+                ))}
           </ul>
         ) : (
           <p className="px-2 pb-3 pt-1 text-sm text-muted-foreground">
             {view === "jobs" ? (
-              "The job board opens soon: design engineering roles at US regulated-finance teams, pinned to the state they hire in."
+              <>
+                No open roles{current ? ` in ${current.label.toLowerCase()}` : ""}
+                {state ? ` in ${US_STATES[state].name}` : ""} yet.{" "}
+                <Link href="/jobs/post/" className="text-foreground">
+                  Post a job
+                </Link>
+              </>
             ) : (
               <>
                 No one yet{current ? ` in ${current.label.toLowerCase()}` : ""}
@@ -104,6 +115,16 @@ export function SectorPanel({
           </p>
         )}
       </div>
+      {view === "jobs" && (
+        <div className="flex items-center justify-between gap-3 border-t px-4 py-3 text-small">
+          <Link href="/jobs/" className="text-muted-foreground hover:text-foreground">
+            All jobs
+          </Link>
+          <Link href="/jobs/post/" className="text-foreground">
+            Hiring? Post a job →
+          </Link>
+        </div>
+      )}
     </aside>
   );
 }
@@ -180,5 +201,57 @@ export function LinkedInLink({ href, name, className }: { href: string; name: st
     >
       in
     </a>
+  );
+}
+
+function JobRow({ j }: { j: ExplorerJob }) {
+  return (
+    <li className="group relative flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-accent">
+      <CompanyMark name={j.company} initials={j.initials} logo={j.photo} sectorId={j.sectors[0]} />
+      <div className="min-w-0 flex-1">
+        <Link href={`/jobs/${j.slug}/`} className="text-sm font-semibold no-underline after:absolute after:inset-0">
+          {j.title}
+        </Link>
+        <p className="mt-0.5 text-small text-muted-foreground">
+          {j.company} · {j.location}
+        </p>
+        <p className="mt-1 text-small text-muted-foreground/80 tabular">
+          {j.salary} · {j.workplace} · {j.employment}
+        </p>
+      </div>
+      <ArrowUpRight
+        className="relative mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </li>
+  );
+}
+
+export function CompanyMark({
+  name,
+  initials,
+  logo,
+  sectorId,
+  className,
+}: {
+  name: string;
+  initials: string;
+  logo?: string;
+  sectorId: SectorId;
+  className?: string;
+}) {
+  if (logo) {
+    // eslint-disable-next-line @next/next/no-img-element -- static export
+    return <img src={logo} alt="" className={cn("size-9 shrink-0 rounded-lg border bg-white object-contain", className)} />;
+  }
+  return (
+    <span
+      title={name}
+      className={cn("grid size-9 shrink-0 place-items-center rounded-lg text-xs font-semibold text-black/80", className)}
+      style={{ background: `var(--sector-${sectorId})` }}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
   );
 }

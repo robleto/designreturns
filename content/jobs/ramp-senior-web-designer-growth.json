@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-senior-web-designer-growth",
+  "title": "Senior Web Designer, Growth",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "San Francisco, CA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 132000,
+    "max": 181000,
+    "period": "year"
+  },
+  "summary": "Partnering with marketers, writers, producers, engineers, and Ramp’s central web team, you’ll shape content, showcase product and customer proof, and build on shared brand and web systems.",
+  "specialties": [
+    "Marketing sites"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/71d6bbfc-95dd-4e20-9876-8f732207abc5",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "senior-web-designer-growth",
+    "ids": [
+      "71d6bbfc-95dd-4e20-9876-8f732207abc5"
+    ],
+    "publishedAt": "2026-12-04",
+    "syncedAt": "2026-12-05"
+  }
+}

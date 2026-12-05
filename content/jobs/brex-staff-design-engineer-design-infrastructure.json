@@ -1,0 +1,36 @@
+{
+  "slug": "brex-staff-design-engineer-design-infrastructure",
+  "title": "Staff Design Engineer, Design Infrastructure",
+  "company": "Brex",
+  "companyUrl": "https://www.brex.com",
+  "sector": "finance",
+  "state": "WA",
+  "location": "Seattle, WA · San Francisco, CA · New York, NY",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 240000,
+    "max": 300000,
+    "period": "year"
+  },
+  "summary": "We're a small, nimble team, and we're still writing what Design Engineering and Design Infrastructure means at Brex. You'll help shape that definition, and the people who join after you will build on what you set up.",
+  "specialties": [
+    "Design systems",
+    "Front-end"
+  ],
+  "applyUrl": "https://www.brex.com/careers/8966312002?gh_jid=8966312002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "brex",
+    "key": "staff-design-engineer-design-infrastructure",
+    "ids": [
+      "8965883002",
+      "8966308002",
+      "8966312002"
+    ],
+    "publishedAt": "2026-11-30",
+    "syncedAt": "2026-12-05"
+  }
+}

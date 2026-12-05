@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-product-designer",
+  "title": "Product Designer",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 188000,
+    "max": 440000,
+    "period": "year"
+  },
+  "summary": "As a Product Designer at Ramp, you are accountable for outcomes, not just artifacts. You work with PMs, engineers, and other designers to define the right problems, explore and validate solutions, and ship product experiences that change customer behavior.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/eca54d0e-232a-4c3e-bfcc-d6c6add393f5",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "product-designer",
+    "ids": [
+      "eca54d0e-232a-4c3e-bfcc-d6c6add393f5"
+    ],
+    "publishedAt": "2026-02-09",
+    "syncedAt": "2026-12-05"
+  }
+}

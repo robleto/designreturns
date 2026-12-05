@@ -1,0 +1,33 @@
+{
+  "slug": "rho-staff-product-designer",
+  "title": "Staff Product Designer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 195000,
+    "max": 260000,
+    "period": "year"
+  },
+  "summary": "As a Staff Product Designer at Rho, you will champion the craft of design to deliver experiences that are not only functional but thoughtfully refined.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/11ee3334-0ef1-48d7-a31a-2dcae37d3b62",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "staff-product-designer",
+    "ids": [
+      "11ee3334-0ef1-48d7-a31a-2dcae37d3b62"
+    ],
+    "publishedAt": "2025-10-12",
+    "syncedAt": "2026-12-05"
+  }
+}

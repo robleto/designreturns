@@ -1,0 +1,33 @@
+{
+  "slug": "rho-lead-web-designer",
+  "title": "Lead Web Designer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 110000,
+    "max": 150000,
+    "period": "year"
+  },
+  "summary": "We're hiring a Lead Web Designer to reimagine the entire site. Not a refresh. A rebuild of how Rho shows up in the world, from the homepage to every product page, pricing, our tools, our comparisons, our blog and our careers page.",
+  "specialties": [
+    "Marketing sites"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/3d50825d-9270-4d64-9a58-656f7ae369b5",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "lead-web-designer",
+    "ids": [
+      "3d50825d-9270-4d64-9a58-656f7ae369b5"
+    ],
+    "publishedAt": "2026-11-19",
+    "syncedAt": "2026-12-05"
+  }
+}

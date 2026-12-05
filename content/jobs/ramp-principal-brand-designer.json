@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-principal-brand-designer",
+  "title": "Principal Brand Designer",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 200000,
+    "max": 275000,
+    "period": "year"
+  },
+  "summary": "We’re looking for a Principal Brand Designer to define the brand design system that takes Ramp into new futures. You’ll turn our strategy into design, lead our most important brand projects, and help the team do its best work.",
+  "specialties": [
+    "Brand"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/72c3ef8f-e390-4ee1-9c0d-83b7b616ee17",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "principal-brand-designer",
+    "ids": [
+      "72c3ef8f-e390-4ee1-9c0d-83b7b616ee17"
+    ],
+    "publishedAt": "2026-09-25",
+    "syncedAt": "2026-12-05"
+  }
+}

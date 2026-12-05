@@ -1,0 +1,33 @@
+{
+  "slug": "brex-staff-product-designer-ai",
+  "title": "Staff Product Designer, AI",
+  "company": "Brex",
+  "companyUrl": "https://www.brex.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "San Francisco, CA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 240000,
+    "max": 300000,
+    "period": "year"
+  },
+  "summary": "We’re looking for designers who operate agentically. That means:",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://www.brex.com/careers/8616214002?gh_jid=8616214002",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "brex",
+    "key": "staff-product-designer-ai",
+    "ids": [
+      "8616214002"
+    ],
+    "publishedAt": "2026-07-08",
+    "syncedAt": "2026-12-05"
+  }
+}

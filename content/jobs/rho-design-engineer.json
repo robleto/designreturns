@@ -1,0 +1,33 @@
+{
+  "slug": "rho-design-engineer",
+  "title": "Design Engineer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 130000,
+    "max": 300000,
+    "period": "year"
+  },
+  "summary": "We're hiring a Lead or Staff Design Engineer to own exactly that layer: the feel. The motion, the microinteractions, the details most companies never get to because they're too busy shipping features. We are not too busy. We think this is the work.",
+  "specialties": [
+    "Front-end"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/6a66eb99-7576-4335-8d28-16ec1d9ee887",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "design-engineer",
+    "ids": [
+      "6a66eb99-7576-4335-8d28-16ec1d9ee887"
+    ],
+    "publishedAt": "2026-05-12",
+    "syncedAt": "2026-12-05"
+  }
+}
