@@ -1,0 +1,34 @@
+{
+  "slug": "us-bank-wealth-salesforce-designer",
+  "title": "Wealth Salesforce Designer",
+  "company": "U.S. Bank",
+  "companyUrl": "https://www.usbank.com",
+  "sector": "banking",
+  "state": "MN",
+  "location": "Minneapolis, MN · Charlotte, NC · San Francisco, CA +1",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 119765,
+    "max": 140900,
+    "period": "year"
+  },
+  "summary": "This role provides the opportunity to help build and modernize a Wealth Salesforce environment from the ground up as part of a significant transformation.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Minneapolis-MN/Wealth-Salesforce-Designer_2026-0034412",
+  "postedAt": "2026-12-06",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "us-bank",
+    "key": "wealth-salesforce-designer",
+    "ids": [
+      "2026-0034412"
+    ],
+    "publishedAt": "2026-11-25",
+    "syncedAt": "2026-12-06"
+  },
+  "logo": "/logos/us-bank.svg"
+}
