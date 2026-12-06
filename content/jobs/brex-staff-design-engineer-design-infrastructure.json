@@ -4,8 +4,8 @@
   "company": "Brex",
   "companyUrl": "https://www.brex.com",
   "sector": "finance",
-  "state": "WA",
-  "location": "Seattle, WA · San Francisco, CA · New York, NY",
+  "state": "CA",
+  "location": "San Francisco, CA · New York, NY · Seattle, WA",
   "workplace": "On-site",
   "employment": "Full-time",
   "salary": {
@@ -18,7 +18,7 @@
     "Design systems",
     "Front-end"
   ],
-  "applyUrl": "https://www.brex.com/careers/8966312002?gh_jid=8966312002",
+  "applyUrl": "https://www.brex.com/careers/8965883002?gh_jid=8965883002",
   "postedAt": "2026-12-05",
   "status": "open",
   "source": {
@@ -31,6 +31,6 @@
       "8966312002"
     ],
     "publishedAt": "2026-11-30",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-06"
   }
 }

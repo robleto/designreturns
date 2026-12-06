@@ -22,27 +22,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { JobSchema, type Job } from "../lib/jobs";
-import { EMPLOYMENT, SECTORS, SPECIALTIES, WORKPLACE } from "../lib/taxonomy";
+import { loadEmployers, logoFor, WORKDAY_BOARD, type Employer } from "../lib/employers";
+import { EMPLOYMENT, SPECIALTIES, WORKPLACE } from "../lib/taxonomy";
 import { US_STATES, type StateCode } from "../lib/us-states";
 
 const ROOT = process.cwd();
 const JOBS_DIR = path.join(ROOT, "content", "jobs");
-const EMPLOYERS_FILE = path.join(ROOT, "content", "employers.json");
-
-// ---------------------------------------------------------------- employers
-
-const SECTOR_IDS = SECTORS.map((s) => s.id) as [Job["sector"], ...Job["sector"][]];
-
-const EmployerSchema = z.object({
-  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  company: z.string().min(1),
-  companyUrl: z.url({ protocol: /^https?$/ }),
-  sector: z.enum(SECTOR_IDS),
-  ats: z.enum(["greenhouse", "ashby"]),
-  /** The company's board token: boards.greenhouse.io/<board> or jobs.ashbyhq.com/<board>. */
-  board: z.string().min(1),
-});
-type Employer = z.infer<typeof EmployerSchema>;
 
 // ---------------------------------------------------------------- normalized posting
 
@@ -266,15 +251,30 @@ function isUsLocation(loc: string): boolean {
 
 // ---------------------------------------------------------------- fetch
 
-async function getJson(url: string): Promise<unknown> {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** GET, or POST when `body` is given. Retries network errors and 5xx; waits out 429s. */
+async function getJson(url: string, body?: unknown, opts: { attempts?: number; maxWaitMs?: number } = {}): Promise<unknown> {
+  const attempts = opts.attempts ?? 4;
+  const maxWait = opts.maxWaitMs ?? 120_000;
   for (let attempt = 1; ; attempt++) {
+    let retryAfter = 0;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(30_000), headers: { accept: "application/json" } });
+      const res = await fetch(url, {
+        method: body === undefined ? "GET" : "POST",
+        signal: AbortSignal.timeout(30_000),
+        headers: { accept: "application/json", ...(body === undefined ? {} : { "content-type": "application/json" }) },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      if (res.status === 429) {
+        retryAfter = Math.min(maxWait, (Number(res.headers.get("retry-after")) || 20 * attempt) * 1000);
+        throw new Error("HTTP 429 (rate limited)");
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (e) {
-      if (attempt >= 3) throw new Error(`${url}: ${(e as Error).message}`);
-      await new Promise((r) => setTimeout(r, 1000 * attempt));
+      if (attempt >= attempts) throw new Error(`${url}: ${(e as Error).message}`);
+      await sleep(retryAfter || 1000 * attempt);
     }
   }
 }
@@ -438,6 +438,92 @@ async function fetchAshby(board: string): Promise<Posting[]> {
     });
 }
 
+// Workday: no published API. Its career sites run on a JSON board API
+// (/wday/cxs/<tenant>/<site>/jobs to search, /wday/cxs/<tenant>/<site><path>
+// for a posting), which rate-limits. So: search for design titles only, fetch
+// details only for titles that pass, and keep requests spaced out.
+const WD_GAP_MS = 1500;
+const WD_SEARCHES = ["designer", "design"];
+const WD_PAGE = 20;
+const WD_MAX_PAGES = 5;
+/** Per employer: past this, give up on its board for this run rather than wait out a rate limit. */
+const WD_BUDGET_MS = 90_000;
+let wdLast = 0;
+let wdDeadline = Infinity;
+async function wdJson(url: string, body?: unknown): Promise<unknown> {
+  const wait = wdLast + WD_GAP_MS - Date.now();
+  if (wait > 0) await sleep(wait);
+  if (Date.now() > wdDeadline) throw new Error(`gave up after ${WD_BUDGET_MS / 1000}s (rate limited)`);
+  try {
+    return await getJson(url, body, { attempts: 3, maxWaitMs: 30_000 });
+  } finally {
+    wdLast = Date.now();
+  }
+}
+
+const WdSearch = z.object({
+  total: z.number().nullish(),
+  jobPostings: z.array(z.object({ title: z.string(), externalPath: z.string() })).nullish(),
+});
+const WdDetail = z.object({
+  jobPostingInfo: z.object({
+    id: z.string().nullish(),
+    jobReqId: z.string().nullish(),
+    title: z.string(),
+    jobDescription: z.string().nullish(),
+    location: z.string().nullish(),
+    additionalLocations: z.array(z.string()).nullish(),
+    startDate: z.string().nullish(),
+    timeType: z.string().nullish(),
+    externalUrl: z.string(),
+    country: z.object({ descriptor: z.string().nullish() }).nullish(),
+  }),
+});
+
+async function fetchWorkday(board: string): Promise<Posting[]> {
+  const [, tenant, wd, site] = WORKDAY_BOARD.exec(board)!;
+  const base = `https://${tenant}.${wd}.myworkdayjobs.com/wday/cxs/${tenant}/${site}`;
+  wdDeadline = Date.now() + WD_BUDGET_MS;
+
+  // Search is ranked by relevance: page until a page has no design titles.
+  const paths = new Map<string, string>();
+  for (const searchText of WD_SEARCHES) {
+    for (let page = 0; page < WD_MAX_PAGES; page++) {
+      const res = WdSearch.parse(
+        await wdJson(`${base}/jobs`, { appliedFacets: {}, limit: WD_PAGE, offset: page * WD_PAGE, searchText }),
+      );
+      const jobs = res.jobPostings ?? [];
+      const hits = jobs.filter((j) => isDesignRole(j.title));
+      for (const j of hits) paths.set(j.externalPath, j.title);
+      if (!hits.length || jobs.length < WD_PAGE || (page + 1) * WD_PAGE >= (res.total ?? 0)) break;
+    }
+  }
+
+  const postings: Posting[] = [];
+  for (const externalPath of paths.keys()) {
+    const { jobPostingInfo: j } = WdDetail.parse(await wdJson(`${base}${externalPath}`));
+    const locations = [j.location, ...(j.additionalLocations ?? [])].filter((l): l is string => !!l?.trim());
+    const text = htmlToText(j.jobDescription ?? "");
+    const states = uniq(locations.flatMap(statesIn));
+    const country = j.country?.descriptor?.trim();
+    const remote = locations.some((l) => /remote/i.test(l));
+    postings.push({
+      id: j.jobReqId || j.id || externalPath,
+      title: j.title.trim(),
+      locations,
+      states,
+      us: country ? US_COUNTRY.test(country) && locations.every((l) => !NON_US.test(l)) : locations.every(isUsLocation),
+      workplace: remote ? "Remote (US)" : /\bhybrid\b/i.test(text) ? "Hybrid" : "On-site",
+      employment: /part/i.test(j.timeType ?? "") ? "Part-time" : /\b(contract|temporary)\b/i.test(j.title) ? "Contract" : /\bintern/i.test(j.title) ? "Intern" : "Full-time",
+      salary: salaryFromText(text),
+      text,
+      applyUrl: j.externalUrl,
+      postedAt: j.startDate ? isoDay(j.startDate) : new Date().toISOString().slice(0, 10),
+    });
+  }
+  return postings;
+}
+
 // ---------------------------------------------------------------- build listings
 
 type Skip = "intern" | "non-US" | "no pay range" | "no state" | "invalid";
@@ -468,7 +554,10 @@ function toListings(postings: Posting[]): { listings: Listing[]; skipped: { titl
   const listings: Listing[] = [];
   const skipped: { title: string; why: Skip }[] = [];
 
-  for (const [key, all] of groups) {
+  for (const [key, unsorted] of groups) {
+    // ATS feeds don't keep a stable order; sort so the lead posting (and the
+    // listed location, state and pay) doesn't flip between runs.
+    const all = [...unsorted].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
     const title = all[0].title;
     const skip = (why: Skip) => skipped.push({ title, why });
     if (all.some((p) => p.employment === "Intern")) { skip("intern"); continue; }
@@ -576,9 +665,7 @@ async function main() {
   const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",").filter(Boolean);
   const reportPath = args.find((a) => a.startsWith("--report="))?.slice(9);
 
-  const employers = z.array(EmployerSchema).parse(JSON.parse(fs.readFileSync(EMPLOYERS_FILE, "utf8")));
-  const dupes = employers.map((e) => e.id).filter((id, i, a) => a.indexOf(id) !== i);
-  if (dupes.length) throw new Error(`content/employers.json: duplicate id(s) ${dupes.join(", ")}`);
+  const employers = loadEmployers();
   const targets = only ? employers.filter((e) => only.includes(e.id)) : employers;
   if (only && targets.length !== only.length) {
     throw new Error(`Unknown employer id(s): ${only.filter((id) => !employers.some((e) => e.id === id)).join(", ")}`);
@@ -597,14 +684,28 @@ async function main() {
   const failures: string[] = [];
   const skippedAll: { employer: string; title: string; why: Skip }[] = [];
 
-  const results = await mapLimit(targets, 6, async (emp) => {
+  const fetchOne = async (emp: Employer) => {
+    const t0 = Date.now();
+    const done = (what: string) => console.error(`[import] ${emp.id} (${emp.ats}): ${what} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     try {
-      const postings = emp.ats === "greenhouse" ? await fetchGreenhouse(emp.board) : await fetchAshby(emp.board);
+      const postings =
+        emp.ats === "greenhouse" ? await fetchGreenhouse(emp.board)
+        : emp.ats === "ashby" ? await fetchAshby(emp.board)
+        : await fetchWorkday(emp.board);
+      done(`${postings.length} postings`);
       return { emp, postings };
     } catch (e) {
+      done(`failed: ${(e as Error).message}`);
       return { emp, error: (e as Error).message };
     }
-  });
+  };
+  // Greenhouse and Ashby publish APIs for this; Workday's board API is the one
+  // its own career sites use and it rate-limits, so Workday goes one at a time.
+  const [apiResults, workdayResults] = await Promise.all([
+    mapLimit(targets.filter((e) => e.ats !== "workday"), 6, fetchOne),
+    mapLimit(targets.filter((e) => e.ats === "workday"), 1, fetchOne),
+  ]);
+  const results = [...apiResults, ...workdayResults];
 
   for (const r of results) {
     const emp: Employer = r.emp;
@@ -621,7 +722,7 @@ async function main() {
       seen.add(k);
       const prev = byKey.get(k);
       const facts = {
-        title: l.title.slice(0, 90),
+        title: clip(l.title, 90),
         company: emp.company,
         state: l.state,
         location: l.location,
@@ -640,6 +741,7 @@ async function main() {
         job = {
           ...p,
           ...facts,
+          logo: p.logo ?? logoFor(emp),
           status,
           source: { ats: emp.ats, employer: emp.id, key: l.key, ids: l.ids, publishedAt: l.publishedAt, syncedAt: today },
         };
@@ -650,6 +752,7 @@ async function main() {
           slug: uniqueSlug(slugify(`${emp.id}-${l.title}`), taken),
           ...facts,
           companyUrl: emp.companyUrl,
+          logo: logoFor(emp),
           sector: emp.sector,
           summary: draftSummary(l.text, emp.company, l.title),
           specialties: specialtiesFor(l.title),

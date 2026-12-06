@@ -9,7 +9,8 @@
     "check-links": "tsx scripts/check-links.ts",
     "typecheck": "tsc --noEmit",
     "build:map": "tsx scripts/build-us-dots.ts",
-    "import-jobs": "tsx scripts/import-jobs.ts"
+    "import-jobs": "tsx scripts/import-jobs.ts",
+    "fetch-logos": "tsx --env-file-if-exists=.env.local scripts/fetch-logos.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

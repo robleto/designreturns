@@ -4,8 +4,8 @@
   "company": "Brex",
   "companyUrl": "https://www.brex.com",
   "sector": "finance",
-  "state": "CA",
-  "location": "San Francisco, CA · New York, NY · Seattle, WA",
+  "state": "NY",
+  "location": "New York, NY · San Francisco, CA · Seattle, WA",
   "workplace": "Hybrid",
   "employment": "Full-time",
   "salary": {
@@ -17,7 +17,7 @@
   "specialties": [
     "Product UI"
   ],
-  "applyUrl": "https://www.brex.com/careers/8777949002?gh_jid=8777949002",
+  "applyUrl": "https://www.brex.com/careers/8777938002?gh_jid=8777938002",
   "postedAt": "2026-12-05",
   "status": "open",
   "source": {
@@ -30,6 +30,6 @@
       "8777953002"
     ],
     "publishedAt": "2026-09-02",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-06"
   }
 }

@@ -52,7 +52,7 @@ export const JobSchema = z
      */
     source: z
       .object({
-        ats: z.enum(["greenhouse", "ashby"]),
+        ats: z.enum(["greenhouse", "ashby", "workday"]),
         /** Employer id from content/employers.json. */
         employer: z.string().min(1),
         /** Normalized title: one listing per role, however many cities it's posted in. */

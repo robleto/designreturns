@@ -1,0 +1,35 @@
+{
+  "slug": "capital-one-senior-manager-ic-product-designer",
+  "title": "Senior Manager (IC), Product Designer",
+  "company": "Capital One",
+  "companyUrl": "https://www.capitalone.com",
+  "sector": "banking",
+  "state": "VA",
+  "location": "McLean, VA · New York, NY · Richmond, VA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 200700,
+    "max": 229100,
+    "period": "year"
+  },
+  "summary": "As a Senior Manager Product Designer, you’ll combine your craft expertise, influence & strategic thinking with an understanding of our customers and the business.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Manager--Product-Design_R1000180-2",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "capital-one",
+    "key": "senior-manager-ic-product-designer",
+    "ids": [
+      "R1000180",
+      "R1002384"
+    ],
+    "publishedAt": "2026-09-28",
+    "syncedAt": "2026-12-06"
+  },
+  "logo": "/logos/capital-one.svg"
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "capital-one-content-designer-manager",
+  "title": "Content Designer, Manager",
+  "company": "Capital One",
+  "companyUrl": "https://www.capitalone.com",
+  "sector": "banking",
+  "state": "VA",
+  "location": "McLean, VA · New York, NY · Richmond, VA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 164800,
+    "max": 188100,
+    "period": "year"
+  },
+  "summary": "As a content designer, you’ll combine your craft expertise and leadership skills with an understanding of our customers and the business to co-create innovative solutions to complex problems and influence product strategy.",
+  "specialties": [
+    "Content design"
+  ],
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Content-Designer--Manager_R1005224-1",
+  "postedAt": "2026-12-05",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "capital-one",
+    "key": "content-designer-manager",
+    "ids": [
+      "R1005224"
+    ],
+    "publishedAt": "2026-11-05",
+    "syncedAt": "2026-12-05"
+  },
+  "logo": "/logos/capital-one.svg"
+}
