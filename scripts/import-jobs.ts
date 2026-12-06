@@ -5,6 +5,7 @@
  *   npm run import-jobs                 sync every employer in content/employers.json
  *   npm run import-jobs -- --dry-run    print what would change, write nothing
  *   npm run import-jobs -- --only=ramp,brex
+ *   npm run import-jobs -- --daily     # skip employers with "cadence": "weekly"
  *   npm run import-jobs -- --report=sync-report.md   also write a Markdown summary
  *
  * Rules, in the board's terms:
@@ -664,9 +665,12 @@ async function main() {
   const dryRun = args.includes("--dry-run");
   const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",").filter(Boolean);
   const reportPath = args.find((a) => a.startsWith("--report="))?.slice(9);
+  const dailyOnly = args.includes("--daily");
 
   const employers = loadEmployers();
-  const targets = only ? employers.filter((e) => only.includes(e.id)) : employers;
+  const targets = only ? employers.filter((e) => only.includes(e.id))
+    : dailyOnly ? employers.filter((e) => e.cadence === "daily")
+    : employers;
   if (only && targets.length !== only.length) {
     throw new Error(`Unknown employer id(s): ${only.filter((id) => !employers.some((e) => e.id === id)).join(", ")}`);
   }

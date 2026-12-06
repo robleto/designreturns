@@ -31,6 +31,12 @@ export const EmployerSchema = z
     board: z.string().min(1),
     /** brandmarks.dev company id. Omit for companies it doesn't carry. */
     brandmark: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
+    /**
+     * How often the scheduled import reads this board. "weekly" is for boards
+     * that rate-limit daily reads (most Workday ones); their jobs are left
+     * as they are on the other days.
+     */
+    cadence: z.enum(["daily", "weekly"]).default("daily"),
   })
   .superRefine((e, ctx) => {
     if (e.ats === "workday" && !WORKDAY_BOARD.test(e.board)) {
