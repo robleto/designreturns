@@ -4,8 +4,8 @@
   "company": "Brex",
   "companyUrl": "https://www.brex.com",
   "sector": "finance",
-  "state": "WA",
-  "location": "Seattle, WA · New York, NY · San Francisco, CA",
+  "state": "CA",
+  "location": "San Francisco, CA · New York, NY · Seattle, WA",
   "workplace": "Hybrid",
   "employment": "Full-time",
   "salary": {
@@ -17,7 +17,7 @@
   "specialties": [
     "Brand"
   ],
-  "applyUrl": "https://www.brex.com/careers/8932573002?gh_jid=8932573002",
+  "applyUrl": "https://www.brex.com/careers/8920564002?gh_jid=8920564002",
   "postedAt": "2026-12-05",
   "status": "open",
   "source": {
@@ -30,6 +30,6 @@
       "8932573002"
     ],
     "publishedAt": "2026-11-05",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-06"
   }
 }

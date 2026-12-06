@@ -65,13 +65,16 @@ Listings hide themselves 60 days after `postedAt` (the build prints a warning); 
 
 ### Imported jobs
 
-`npm run import-jobs` pulls design roles from employers' public Greenhouse and Ashby boards (no keys, no scraping). Employers live in `content/employers.json`: `id`, `company`, `companyUrl`, `sector`, `ats` (`greenhouse` | `ashby`) and `board` (the token in `boards.greenhouse.io/<board>` or `jobs.ashbyhq.com/<board>`).
+`npm run import-jobs` pulls design roles from employers' public job boards on Greenhouse, Ashby and Workday (no keys). Employers live in `content/employers.json`: `id`, `company`, `companyUrl`, `sector`, `ats` (`greenhouse` | `ashby` | `workday`) and `board`: the token in `boards.greenhouse.io/<board>` or `jobs.ashbyhq.com/<board>`, or for Workday `<tenant>.wd<N>/<site>` from the career site's address `<tenant>.wd<N>.myworkdayjobs.com/<site>` (find it on the company's careers page).
+
+Workday has no published API; the importer uses the JSON board API that Workday's own career sites use. It searches only for design titles, fetches only matching postings, goes one employer at a time with 1.5 s between requests, and backs off when Workday answers 429 (rate limited), giving up on a board after 90 s. A board that still refuses is listed under "Boards that failed" and its jobs are left as they were. Workday pay ranges come from the posting text (often one range per city; the first is used).
 
 - Design titles only (no recruiters, engineers, or interns), US only, and **no pay range, no listing**. Pay comes from the board's structured fields first, then the posting text. Stripe, for one, publishes ranges only on its own site, so its roles are skipped.
 - The same role posted in several cities becomes one listing. A new listing's `postedAt` is the day it was first imported, so the 60 days run from first listed here; the employer's own publish date is kept in `source.publishedAt`.
 - Imported jobs carry a `source` block. On re-sync the script refreshes title, location, pay and apply link, and **keeps** `summary`, `complianceNote`, `specialties`, `sector` and `logo`. Edit those freely. Roles that leave the employer's board are closed (and reopened if they come back). Hand-posted jobs are never touched.
 - `--dry-run` writes nothing, `--only=ramp,brex` limits the run, and `--report=file.md` writes the summary.
-- `.github/workflows/import-jobs.yml` runs it daily and opens or updates one PR (`bot/job-sync`) for review: rewrite the drafted summaries, check specialties, add a `complianceNote`, then merge. Turn on Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" first.
+- Logos: `npm run fetch-logos` (with `BRANDMARKS_TOKEN=pk_...` in `.env.local` or the environment) saves a logo from the brandmarks.dev API for each employer with an open imported job, as `public/logos/<employer>.svg` (colour mark, shown on a white tile), and sets `logo` on that employer's jobs. Logos are committed, so the site needs no key. `brandmark` in `employers.json` is the brandmarks company id (e.g. `citigroup`); without it the domain is tried. Companies brandmarks doesn't carry keep their initials. `--refresh` re-downloads.
+- `.github/workflows/import-jobs.yml` runs both daily (add the `BRANDMARKS_TOKEN` repo secret for logos) and opens or updates one PR (`bot/job-sync`) for review: rewrite the drafted summaries, check specialties, add a `complianceNote`, then merge. Turn on Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" first.
 
 ## Deploy to Netlify (free tier)
 

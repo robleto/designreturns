@@ -1,4 +1,4 @@
-# Daily: pull design roles from employers' Greenhouse and Ashby boards into
+# Daily: pull design roles from employers' Greenhouse, Ashby and Workday boards into
 # content/jobs and open (or update) one PR for review. Nothing lists until
 # that PR is merged, the same as every other job.
 #
@@ -22,6 +22,8 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
+    # Workday boards that rate-limit are given up on after 90s each.
+    timeout-minutes: 60
     env:
       BRANCH: bot/job-sync
       GH_TOKEN: ${{ github.token }}
@@ -56,11 +58,18 @@ jobs:
 
       - run: npm run import-jobs -- --report=sync-report.md
 
+      # Logos for newly hiring employers, from brandmarks.dev. Skipped
+      # (initials shown) when the BRANDMARKS_TOKEN secret isn't set.
+      - run: npm run fetch-logos
+        env:
+          BRANDMARKS_TOKEN: ${{ secrets.BRANDMARKS_TOKEN }}
+
       - run: npm run validate
 
       - name: Commit and open PR
         run: |
           git add content/jobs
+          if [ -d public/logos ]; then git add public/logos; fi
           if git diff --cached --quiet; then
             echo "No job changes."
             exit 0
