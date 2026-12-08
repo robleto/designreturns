@@ -3,6 +3,7 @@
   "title": "Product Design Director, Consumer Travel",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "NY",
   "location": "New York, NY · McLean, VA · Cambridge, MA +2",
@@ -19,7 +20,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Product-Design-Director--Consumer-Travel_R1005549-1",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -28,7 +29,7 @@
       "R1005549"
     ],
     "publishedAt": "2026-11-12",
-    "syncedAt": "2026-12-05"
-  },
-  "logo": "/logos/capital-one.svg"
+    "syncedAt": "2026-12-08",
+    "removedAt": "2026-12-08"
+  }
 }
