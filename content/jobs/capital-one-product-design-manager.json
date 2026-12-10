@@ -3,6 +3,7 @@
   "title": "Product Design Manager",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "NY",
   "location": "New York, NY · Richmond, VA · McLean, VA",
@@ -19,7 +20,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Manager--Product-Design---Design-Systems_R232575-2",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -29,7 +30,7 @@
       "R232575"
     ],
     "publishedAt": "2026-09-30",
-    "syncedAt": "2026-12-06"
-  },
-  "logo": "/logos/capital-one.svg"
+    "syncedAt": "2026-12-10",
+    "removedAt": "2026-12-10"
+  }
 }
