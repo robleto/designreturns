@@ -19,7 +19,7 @@
   ],
   "applyUrl": "https://jobs.ashbyhq.com/range/673419a5-c044-4c7b-a03c-a082c8204381",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "ashby",
     "employer": "range",
@@ -28,6 +28,7 @@
       "673419a5-c044-4c7b-a03c-a082c8204381"
     ],
     "publishedAt": "2026-10-02",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-11",
+    "removedAt": "2026-12-11"
   }
 }
