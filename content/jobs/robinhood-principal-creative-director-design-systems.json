@@ -1,0 +1,35 @@
+{
+  "slug": "robinhood-principal-creative-director-design-systems",
+  "title": "Principal Creative Director, Design Systems",
+  "company": "Robinhood",
+  "companyUrl": "https://robinhood.com",
+  "logo": "/logos/robinhood.svg",
+  "sector": "investing",
+  "state": "CA",
+  "location": "Menlo Park, CA · New York, NY",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 217000,
+    "max": 255000,
+    "period": "year"
+  },
+  "summary": "As Principal Creative Director, Design, you will lead the Robinhood brand identity and the design system behind it, setting the direction for everything from campaigns to product launches and events.",
+  "specialties": [
+    "Design systems",
+    "Brand"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/8265130?t=gh_src=&gh_jid=8265130",
+  "postedAt": "2026-12-09",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "robinhood",
+    "key": "principal-creative-director-design-systems",
+    "ids": [
+      "8265130"
+    ],
+    "publishedAt": "2026-11-10",
+    "syncedAt": "2026-12-09"
+  }
+}

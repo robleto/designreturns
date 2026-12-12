@@ -19,7 +19,7 @@
   ],
   "applyUrl": "https://www.brex.com/careers/8782404002?gh_jid=8782404002",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "greenhouse",
     "employer": "brex",
@@ -29,6 +29,7 @@
       "8782407002"
     ],
     "publishedAt": "2026-09-03",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-09",
+    "removedAt": "2026-12-09"
   }
 }

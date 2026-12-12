@@ -3,6 +3,7 @@
   "title": "Pricing and Profitability Product Designer",
   "company": "U.S. Bank",
   "companyUrl": "https://www.usbank.com",
+  "logo": "/logos/us-bank.svg",
   "sector": "banking",
   "state": "MN",
   "location": "Minneapolis, MN · San Francisco, CA · Milwaukee, WI +6",
@@ -19,7 +20,7 @@
   ],
   "applyUrl": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Minneapolis-MN/Pricing---Profitability-Product-Manager_2026-0025591",
   "postedAt": "2026-12-06",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "us-bank",
@@ -28,7 +29,7 @@
       "2026-0025591"
     ],
     "publishedAt": "2026-11-23",
-    "syncedAt": "2026-12-06"
-  },
-  "logo": "/logos/us-bank.svg"
+    "syncedAt": "2026-12-11",
+    "removedAt": "2026-12-11"
+  }
 }
