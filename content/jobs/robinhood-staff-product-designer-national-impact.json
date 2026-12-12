@@ -10,8 +10,8 @@
   "workplace": "On-site",
   "employment": "Full-time",
   "salary": {
-    "min": 191000,
-    "max": 225000,
+    "min": 166000,
+    "max": 195000,
     "period": "year"
   },
   "summary": "Build and maintain design systems and patterns that scale craft quality as the product line grows.",
@@ -29,6 +29,6 @@
       "7804648"
     ],
     "publishedAt": "2026-05-06",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-12"
   }
 }
