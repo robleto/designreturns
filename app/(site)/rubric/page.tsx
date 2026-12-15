@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClearedBadge, KindGlyph } from "@/components/badges";
 import { Container } from "@/components/site-chrome";
+import { EVIDENCE_KINDS, type EvidenceKind } from "@/lib/taxonomy";
 
 export const metadata: Metadata = {
   title: "Admission rubric",
   description:
-    "The public rubric every Design Returns listing meets: evidence tiers, the link rule, what doesn’t count, decisions and re-verification.",
+    "The public rubric every Design Returns listing meets: kinds of evidence, the link rule, what doesn’t count, decisions and re-verification.",
 };
 
 /**
@@ -47,20 +49,6 @@ function Line({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
-const TIER_ROWS = [
-  { t: "A", name: "Live product", body: "A product with real users that you designed and/or built, reachable today." },
-  {
-    t: "B",
-    name: "Production system",
-    body: "A design system, component library or open-source project in real production use.",
-  },
-  {
-    t: "C",
-    name: "Shipped work",
-    body: "Employer or client work that shipped, with case evidence that names your role.",
-  },
-];
-
 export default function RubricPage() {
   return (
     <Container className="pt-10 sm:pt-14">
@@ -75,48 +63,28 @@ export default function RubricPage() {
         </p>
       </header>
 
-      <Section id="tiers" n="1" title="Evidence tiers">
-        <p>Each evidence link is assessed on one of three tiers.</p>
-        <table className="w-full border-collapse text-left">
-          <caption className="sr-only">Evidence tiers</caption>
-          <thead>
-            <tr className="border-b border-border text-small text-muted-foreground">
-              <th scope="col" className="py-2 pr-4 font-normal">
-                Tier
-              </th>
-              <th scope="col" className="py-2 pr-4 font-normal">
-                What it is
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {TIER_ROWS.map((r) => (
-              <tr key={r.t} className="border-b border-border align-top">
-                <th scope="row" className="py-4 pr-6">
-                  <span className="inline-grid size-8 place-items-center border border-border font-mono font-medium">
-                    {r.t}
-                  </span>
-                </th>
-                <td className="py-4">
-                  <span className="font-medium">{r.name}.</span> {r.body}
-                </td>
-              </tr>
-            ))}
-            <tr className="align-top">
-              <th scope="row" className="py-4 pr-6">
-                <span className="inline-grid size-8 place-items-center border border-navy font-mono font-medium text-navy">
-                  F
-                </span>
-              </th>
-              <td className="py-4">
-                <span className="font-medium">Finance / regulated qualifier.</span> Added to an A, B or C link when
-                the work passed compliance or legal review in a regulated organization and still shipped — brand
-                systems in regulated orgs, campaigns carrying disclosures, design systems under governance. F is a
-                qualifier, not a tier of its own.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <Section id="evidence" n="1" title="Kinds of evidence">
+        <p>
+          Each evidence link is one of three kinds. They are categories, not a ranking: each proves something
+          different, and any of them can carry you in.
+        </p>
+        <dl className="divide-y divide-border border-y border-border">
+          {(Object.keys(EVIDENCE_KINDS) as EvidenceKind[]).map((k) => (
+            <div key={k} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr]">
+              <dt className="flex items-center gap-2 font-medium">
+                <KindGlyph kind={k} className="size-4" />
+                {EVIDENCE_KINDS[k].label}
+              </dt>
+              <dd>{EVIDENCE_KINDS[k].blurb}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          Any link, of any kind, can also carry the <ClearedBadge /> marker when the work passed compliance or
+          legal review in a regulated organization and still shipped —
+          brand systems in regulated orgs, campaigns carrying disclosures, design systems under governance. It
+          describes the conditions the work shipped under; it is not a fourth kind and not a higher level.
+        </p>
       </Section>
 
       <Section id="links" n="2" title="The link rule">
@@ -128,10 +96,11 @@ export default function RubricPage() {
             At least <strong>one link is live</strong> — publicly reachable on the day it’s checked.
           </Line>
           <Line id="R3">
-            At least <strong>one link is tier A or B</strong>.
+            At least <strong>one link is a live product or a system in use</strong> — something we can open and
+            use, not only read about.
           </Line>
           <Line id="R4">
-            If every link is tier C, you need <strong>3 links</strong>, still with at least one live.
+            If every link is shipped work, you need <strong>3 links</strong>, still with at least one live.
           </Line>
         </ul>
       </Section>

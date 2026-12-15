@@ -27,13 +27,33 @@ export const AVAILABILITY = [
   "Not looking",
 ] as const;
 
-export const TIERS = {
-  A: "Live product with real users",
-  B: "Production design system, component library or open source in use",
-  C: "Shipped employer or client work with case evidence",
+/**
+ * The kinds of evidence a link can be. These are categories, not a ranking:
+ * none is "better" than another, they just prove different things. The keys
+ * are the values stored in profile JSON and sent by the /apply form.
+ */
+export const EVIDENCE_KINDS = {
+  product: {
+    label: "Live product",
+    blurb: "A product with real users that you designed and/or built, reachable today.",
+  },
+  system: {
+    label: "System in use",
+    blurb: "A design system, component library or open-source project in real production use.",
+  },
+  shipped: {
+    label: "Shipped work",
+    blurb: "Employer or client work that shipped, with case evidence that names your role.",
+  },
 } as const;
 
-export type Tier = keyof typeof TIERS;
+export type EvidenceKind = keyof typeof EVIDENCE_KINDS;
+export const EVIDENCE_KIND_KEYS = Object.keys(EVIDENCE_KINDS) as [EvidenceKind, ...EvidenceKind[]];
+
+/** Plain-language name for the compliance marker that can sit on any kind. */
+export const CLEARED_LABEL = "Cleared review";
+export const CLEARED_BLURB =
+  "The work passed compliance or legal review in a regulated organization and still shipped.";
 
 /** Months a verification lasts, and the grace period after it, in days. */
 export const VERIFICATION_MONTHS = 12;

@@ -49,32 +49,32 @@
   "evidence": [
     {
       "url": "https://www.robleto.com/portfolio/brand-governance-system",
-      "tier": "B",
-      "finance": true,
+      "kind": "system",
+      "cleared": true,
       "roleNote": "Designed and governs MFAM's compliance-cleared component library (~100 components, Figma chart library, Storybook) with Legal and Compliance.",
       "lastChecked": "2026-12-15",
       "isLive": true
     },
     {
       "url": "https://www.robleto.com/portfolio/summer-of-tmfc",
-      "tier": "C",
-      "finance": true,
+      "kind": "shipped",
+      "cleared": true,
       "roleNote": "Led MFAM's ETF acquisition campaign, creative and disclosures, through compliance review to launch.",
       "lastChecked": "2026-12-15",
       "isLive": true
     },
     {
       "url": "https://www.robleto.com/portfolio/rebranding",
-      "tier": "C",
-      "finance": false,
+      "kind": "shipped",
+      "cleared": false,
       "roleNote": "Head of Brand Design and Identity for The Motley Fool's global rebrand across its business lines.",
       "lastChecked": "2026-12-15",
       "isLive": true
     },
     {
       "url": "https://giftinglist.app/",
-      "tier": "A",
-      "finance": false,
+      "kind": "product",
+      "cleared": false,
       "roleNote": "Designs, builds and ships Giftinglist end to end, on iPhone and the web.",
       "lastChecked": "2026-12-15",
       "isLive": true

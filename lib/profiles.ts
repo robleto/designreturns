@@ -92,4 +92,4 @@ function countTodos(value: unknown): number {
   return 0;
 }
 
-export const hasFinanceEvidence = (p: Profile) => p.evidence.some((e) => e.finance);
+export const hasClearedEvidence = (p: Profile) => p.evidence.some((e) => e.cleared);
