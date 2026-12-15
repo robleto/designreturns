@@ -20,7 +20,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Manager--Project-Management--Design-Operations_R1007103-1",
   "postedAt": "2026-12-08",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -29,6 +29,7 @@
       "R1007103"
     ],
     "publishedAt": "2026-12-07",
-    "syncedAt": "2026-12-08"
+    "syncedAt": "2026-12-15",
+    "removedAt": "2026-12-15"
   }
 }

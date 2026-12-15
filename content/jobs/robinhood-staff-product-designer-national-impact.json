@@ -20,7 +20,7 @@
   ],
   "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/7804648?t=gh_src=&gh_jid=7804648",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "greenhouse",
     "employer": "robinhood",
@@ -29,6 +29,7 @@
       "7804648"
     ],
     "publishedAt": "2026-05-06",
-    "syncedAt": "2026-12-12"
+    "syncedAt": "2026-12-15",
+    "removedAt": "2026-12-15"
   }
 }
