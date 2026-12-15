@@ -50,7 +50,7 @@ async function main() {
   for (const p of profiles) {
     const add = (where: string, url: string, evidenceIndex?: number) =>
       isTodo(url) ? skipped++ : targets.push({ slug: p.slug, where, url, evidenceIndex });
-    p.evidence.forEach((e, i) => add(`evidence[${i}] (tier ${e.tier})`, e.url, i));
+    p.evidence.forEach((e, i) => add(`evidence[${i}] (${e.kind})`, e.url, i));
     add("highlight", p.highlight.url);
     p.links.forEach((l) => add(`link "${l.label}"`, l.url));
   }

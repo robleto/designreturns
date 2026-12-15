@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
-import { linkRuleProblems } from "@/lib/rubric";
-import { AVAILABILITY, INDUSTRIES, SPECIALTIES, TIERS, type Tier } from "@/lib/taxonomy";
+import { isFirsthand, linkRuleProblems } from "@/lib/rubric";
+import { AVAILABILITY, CLEARED_LABEL, EVIDENCE_KINDS, INDUSTRIES, SPECIALTIES, type EvidenceKind } from "@/lib/taxonomy";
 
 /**
  * The application form. Netlify Forms registers "apply" from the static
@@ -18,8 +18,8 @@ const MIN_ROWS = 2;
 const MAX_ROWS = 5;
 const START_ROWS = 3;
 
-type Row = { key: number; url: string; role: string; tier: Tier | ""; live: boolean; finance: boolean };
-const emptyRow = (key: number): Row => ({ key, url: "", role: "", tier: "", live: false, finance: false });
+type Row = { key: number; url: string; role: string; kind: EvidenceKind | ""; live: boolean; cleared: boolean };
+const emptyRow = (key: number): Row => ({ key, url: "", role: "", kind: "", live: false, cleared: false });
 
 const field =
   "mt-1.5 block w-full rounded-md border border-input bg-transparent px-3 py-2 text-base text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm";
@@ -65,10 +65,10 @@ export function ApplyForm() {
 
     for (const [i, r] of filled.entries()) {
       if (!r.role.trim()) problems.push(`Evidence link ${i + 1}: add a one-line note on your role.`);
-      if (!r.tier) problems.push(`Evidence link ${i + 1}: choose the tier it fits.`);
+      if (!r.kind) problems.push(`Evidence link ${i + 1}: choose what kind of evidence it is.`);
     }
     problems.push(
-      ...linkRuleProblems(filled.map((r) => ({ tier: (r.tier || "C") as Tier, isLive: r.live }))),
+      ...linkRuleProblems(filled.map((r) => ({ kind: r.kind || "shipped", isLive: r.live }))),
     );
     return problems;
   }
@@ -258,7 +258,7 @@ export function ApplyForm() {
 
       <Fieldset
         legend="Evidence"
-        note="2–5 links. At least one live, and at least one tier A or B — or three links if all are tier C."
+        note="2–5 links. At least one live, and at least one live product or system in use — or three links if all are shipped work."
       >
         <ol className="space-y-5">
           {rows.map((r, i) => (
@@ -309,20 +309,20 @@ export function ApplyForm() {
                 <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                   <div>
                     <label htmlFor={`${uid}-t${r.key}`} className={label}>
-                      Tier
+                      Kind of evidence
                     </label>
                     <select
                       id={`${uid}-t${r.key}`}
-                      name={`evidence_${i + 1}_tier`}
+                      name={`evidence_${i + 1}_kind`}
                       required={i < MIN_ROWS}
-                      value={r.tier}
-                      onChange={(e) => update(r.key, { tier: e.target.value as Tier | "" })}
+                      value={r.kind}
+                      onChange={(e) => update(r.key, { kind: e.target.value as EvidenceKind | "" })}
                       className={field}
                     >
                       <option value="">Choose…</option>
-                      {(Object.keys(TIERS) as Tier[]).map((t) => (
-                        <option key={t} value={t}>
-                          {t} — {TIERS[t]}
+                      {(Object.keys(EVIDENCE_KINDS) as EvidenceKind[]).map((k) => (
+                        <option key={k} value={k}>
+                          {EVIDENCE_KINDS[k].label} — {EVIDENCE_KINDS[k].blurb}
                         </option>
                       ))}
                     </select>
@@ -342,13 +342,13 @@ export function ApplyForm() {
                     <label className="flex items-center gap-2 text-sm">
                       <input
                         type="checkbox"
-                        name={`evidence_${i + 1}_finance`}
+                        name={`evidence_${i + 1}_cleared`}
                         value="yes"
-                        checked={r.finance}
-                        onChange={(e) => update(r.key, { finance: e.target.checked })}
+                        checked={r.cleared}
+                        onChange={(e) => update(r.key, { cleared: e.target.checked })}
                         className="size-4 accent-ledger"
                       />
-                      Passed compliance review
+                      {CLEARED_LABEL} (passed compliance or legal review)
                     </label>
                   </div>
                 </div>
@@ -370,7 +370,7 @@ export function ApplyForm() {
         )}
         <p className="text-small text-muted-foreground tabular" aria-live="polite">
           {filled.length} of {MAX_ROWS} links filled · {filled.filter((r) => r.live).length} live ·{" "}
-          {filled.filter((r) => r.tier === "A" || r.tier === "B").length} tier A/B
+          {filled.filter((r) => r.kind && isFirsthand(r.kind)).length} live product or system
         </p>
       </Fieldset>
 
