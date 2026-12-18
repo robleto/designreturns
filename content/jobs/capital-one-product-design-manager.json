@@ -6,7 +6,7 @@
   "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "NY",
-  "location": "New York, NY · McLean, VA · Richmond, VA",
+  "location": "New York, NY · Richmond, VA · McLean, VA",
   "workplace": "On-site",
   "employment": "Full-time",
   "salary": {
@@ -18,7 +18,7 @@
   "specialties": [
     "Product UI"
   ],
-  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Product-Design-Manager_R1003093-1",
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Manager--Product-Design---Design-Systems_R232575-2",
   "postedAt": "2026-12-05",
   "status": "open",
   "source": {
@@ -26,9 +26,10 @@
     "employer": "capital-one",
     "key": "product-design-manager",
     "ids": [
-      "R1003093"
+      "R1003093",
+      "R232575"
     ],
     "publishedAt": "2026-10-06",
-    "syncedAt": "2026-12-16"
+    "syncedAt": "2026-12-18"
   }
 }
