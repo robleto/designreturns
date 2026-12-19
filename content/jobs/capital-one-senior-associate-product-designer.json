@@ -3,6 +3,7 @@
   "title": "Senior Associate, Product Designer",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "TX",
   "location": "Plano, TX",
@@ -19,7 +20,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Senior-Associate--Product-Designer_R1006665-1",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -28,7 +29,7 @@
       "R1006665"
     ],
     "publishedAt": "2026-11-30",
-    "syncedAt": "2026-12-05"
-  },
-  "logo": "/logos/capital-one.svg"
+    "syncedAt": "2026-12-08",
+    "removedAt": "2026-12-08"
+  }
 }

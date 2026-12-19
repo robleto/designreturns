@@ -1,0 +1,33 @@
+{
+  "slug": "mercury-senior-product-designer-personal-banking",
+  "title": "Senior Product Designer - Personal Banking",
+  "company": "Mercury",
+  "companyUrl": "https://mercury.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "California · New York · Oregon · Remote",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 189000,
+    "max": 236200,
+    "period": "year"
+  },
+  "summary": "We're looking for a Senior Product Designer to help build that future with us.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/mercury/jobs/6273729004",
+  "postedAt": "2026-12-12",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "mercury",
+    "key": "senior-product-designer-personal-banking",
+    "ids": [
+      "6273729004"
+    ],
+    "publishedAt": "2026-12-11",
+    "syncedAt": "2026-12-12"
+  }
+}

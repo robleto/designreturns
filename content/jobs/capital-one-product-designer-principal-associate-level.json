@@ -1,0 +1,34 @@
+{
+  "slug": "capital-one-product-designer-principal-associate-level",
+  "title": "Product Designer, Principal Associate Level",
+  "company": "Capital One",
+  "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
+  "sector": "banking",
+  "state": "NY",
+  "location": "New York, NY · McLean, VA · Richmond, VA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 131300,
+    "max": 149800,
+    "period": "year"
+  },
+  "summary": "As a Product Designer, you’ll combine your craft expertise with an understanding of our customers and the business to co-create innovative solutions to complex problems.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Product-Designer--Principal-Associate-Level_R244701-1",
+  "postedAt": "2026-12-11",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "capital-one",
+    "key": "product-designer-principal-associate-level",
+    "ids": [
+      "R244701"
+    ],
+    "publishedAt": "2026-12-10",
+    "syncedAt": "2026-12-11"
+  }
+}

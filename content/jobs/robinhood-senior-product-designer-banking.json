@@ -1,0 +1,34 @@
+{
+  "slug": "robinhood-senior-product-designer-banking",
+  "title": "Senior Product Designer, Banking",
+  "company": "Robinhood",
+  "companyUrl": "https://robinhood.com",
+  "logo": "/logos/robinhood.svg",
+  "sector": "investing",
+  "state": "CA",
+  "location": "Menlo Park, CA · New York, NY",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 166000,
+    "max": 195000,
+    "period": "year"
+  },
+  "summary": "As a designer on the Banking team, you'll tackle some of our most ambitious product challenges, from defining entirely new experiences to obsessing over the details of products millions of people use.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/8457531?t=gh_src=&gh_jid=8457531",
+  "postedAt": "2026-12-08",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "robinhood",
+    "key": "senior-product-designer-banking",
+    "ids": [
+      "8457531"
+    ],
+    "publishedAt": "2026-12-07",
+    "syncedAt": "2026-12-08"
+  }
+}

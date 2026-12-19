@@ -3,6 +3,7 @@
   "title": "Content Designer, Manager",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "VA",
   "location": "McLean, VA · New York, NY · Richmond, VA",
@@ -19,7 +20,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Content-Designer--Manager_R1005224-1",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -28,7 +29,7 @@
       "R1005224"
     ],
     "publishedAt": "2026-11-05",
-    "syncedAt": "2026-12-05"
-  },
-  "logo": "/logos/capital-one.svg"
+    "syncedAt": "2026-12-15",
+    "removedAt": "2026-12-15"
+  }
 }
