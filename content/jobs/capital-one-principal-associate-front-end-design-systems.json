@@ -21,7 +21,7 @@
   ],
   "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Principal-Associate--Front-End-Design-Systems_R1007663-1",
   "postedAt": "2026-12-18",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "workday",
     "employer": "capital-one",
@@ -30,6 +30,7 @@
       "R1007663"
     ],
     "publishedAt": "2026-12-17",
-    "syncedAt": "2026-12-18"
+    "syncedAt": "2026-12-19",
+    "removedAt": "2026-12-19"
   }
 }

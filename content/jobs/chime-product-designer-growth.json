@@ -9,8 +9,8 @@
   "workplace": "On-site",
   "employment": "Full-time",
   "salary": {
-    "min": 202000,
-    "max": 290000,
+    "min": 170000,
+    "max": 235000,
     "period": "year"
   },
   "summary": "Opening a new financial account is a moment of trust. People want to know what they’re signing up for, why it’s worth their time, and what happens next.",
@@ -28,6 +28,6 @@
       "8342899002"
     ],
     "publishedAt": "2025-12-17",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-19"
   }
 }
