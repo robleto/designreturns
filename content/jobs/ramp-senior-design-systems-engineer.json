@@ -19,7 +19,7 @@
   ],
   "applyUrl": "https://jobs.ashbyhq.com/ramp/b7fd55f4-6c5a-42f5-be04-aa09a4d5b7a9",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "ashby",
     "employer": "ramp",
@@ -28,6 +28,7 @@
       "b7fd55f4-6c5a-42f5-be04-aa09a4d5b7a9"
     ],
     "publishedAt": "2026-11-12",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-23",
+    "removedAt": "2026-12-23"
   }
 }
