@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AVAILABILITY, INDUSTRIES } from "./taxonomy";
+import { AVAILABILITY, EVIDENCE_KIND_KEYS, INDUSTRIES } from "./taxonomy";
 import { linkRuleProblems } from "./rubric";
 import { STATE_CODES } from "./us-states";
 
@@ -27,9 +27,9 @@ const isoDate = z.iso.date(); // YYYY-MM-DD
 
 export const EvidenceSchema = z.object({
   url: urlOrTodo,
-  tier: z.enum(["A", "B", "C"]),
-  /** F: the work passed compliance/legal review in a regulated org and still shipped. */
-  finance: z.boolean(),
+  kind: z.enum(EVIDENCE_KIND_KEYS),
+  /** Cleared review: the work passed compliance/legal review in a regulated org and still shipped. */
+  cleared: z.boolean(),
   roleNote: z.string().min(1).max(200),
   lastChecked: z.union([isoDate, z.literal("")]),
   isLive: z.boolean(),

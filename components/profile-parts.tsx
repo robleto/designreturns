@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Profile } from "@/lib/schema";
 import { isTodo } from "@/lib/format";
-import { FinanceBadge, Tag, VerifiedBadge } from "./badges";
+import { ClearedBadge, Tag, VerifiedBadge } from "./badges";
 
 /**
  * Renders a TODO placeholder so it is impossible to miss locally, and
@@ -65,7 +65,7 @@ export function HighlightMedia({
 }
 
 export function ProfileCard({ profile }: { profile: Profile }) {
-  const finance = profile.evidence.some((e) => e.finance);
+  const cleared = profile.evidence.some((e) => e.cleared);
   return (
     <article className="group relative flex w-full flex-col">
       <HighlightMedia profile={profile} />
@@ -94,7 +94,7 @@ export function ProfileCard({ profile }: { profile: Profile }) {
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3">
             <VerifiedBadge date={profile.verifiedAt} />
-            {finance && <FinanceBadge />}
+            {cleared && <ClearedBadge />}
           </div>
         </div>
       </div>

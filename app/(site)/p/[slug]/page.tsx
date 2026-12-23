@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FinanceBadge, Tag, TierMark, VerifiedBadge } from "@/components/badges";
+import { ClearedBadge, KindMark, Tag, VerifiedBadge } from "@/components/badges";
 import { HighlightMedia, Pending, Text } from "@/components/profile-parts";
 import { Container } from "@/components/site-chrome";
 import { displayUrl, formatDay, isTodo } from "@/lib/format";
 import { getListedProfile, getListedProfiles } from "@/lib/profiles";
-import { TIERS } from "@/lib/taxonomy";
+import { EVIDENCE_KINDS } from "@/lib/taxonomy";
 
 // Static export: only admitted profiles get a page; anything else is a 404.
 export const dynamicParams = false;
@@ -36,7 +36,7 @@ export default async function ProfilePage({ params }: PageProps<"/p/[slug]">) {
   const p = getListedProfile(slug);
   if (!p) notFound();
 
-  const finance = p.evidence.some((e) => e.finance);
+  const cleared = p.evidence.some((e) => e.cleared);
 
   return (
     <article>
@@ -58,7 +58,7 @@ export default async function ProfilePage({ params }: PageProps<"/p/[slug]">) {
           <p className="mt-4 max-w-3xl text-xl leading-snug text-muted-foreground">{p.headline}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <VerifiedBadge date={p.verifiedAt} />
-            {finance && <FinanceBadge label="Finance / regulated" />}
+            {cleared && <ClearedBadge />}
             {p.linkedin &&
               (isTodo(p.linkedin) ? (
                 <Pending text={p.linkedin} />
@@ -99,29 +99,29 @@ export default async function ProfilePage({ params }: PageProps<"/p/[slug]">) {
               Evidence
             </h2>
             <Link href="/rubric/" className="text-small text-foreground">
-              What the tiers mean
+              How evidence is judged
             </Link>
           </div>
           <ol className="mt-6 border-t border-border">
             {p.evidence.map((e, i) => (
               <li
                 key={i}
-                className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-b border-border py-5 sm:grid-cols-[auto_1fr_auto]"
+                className="grid grid-cols-1 gap-x-5 gap-y-2 border-b border-border py-5 sm:grid-cols-[1fr_auto]"
               >
-                <TierMark tier={e.tier} />
                 <div className="min-w-0">
-                  <p className="leading-snug">
+                  <p className="flex flex-wrap items-center gap-2">
+                    <KindMark kind={e.kind} />
+                    {e.cleared && <ClearedBadge />}
+                  </p>
+                  <p className="mt-2 leading-snug">
                     <Text value={e.roleNote} />
                   </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Tier {e.tier}: {TIERS[e.tier]}
-                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">{EVIDENCE_KINDS[e.kind].blurb}</p>
                   <p className="mt-2 text-sm">
                     <OutLink url={e.url} />
                   </p>
                 </div>
-                <div className="col-start-2 flex flex-wrap items-start gap-3 sm:col-start-3 sm:flex-col sm:items-end">
-                  {e.finance && <FinanceBadge label="Passed review" />}
+                <div className="flex flex-wrap items-start gap-3 sm:flex-col sm:items-end">
                   <p className="text-small text-muted-foreground tabular">
                     {e.lastChecked ? (
                       <>

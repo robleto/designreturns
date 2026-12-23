@@ -31,10 +31,10 @@ To preview the production build: `npx serve out` (or any static file server poin
    - `linkedin` — the person's `linkedin.com/in/…` URL (asked for on /apply). `photo` (optional) — a headshot in `public/profiles/<slug>/`, e.g. saved from LinkedIn with their OK; shown on the map and in lists, initials otherwise.
    - `state` (optional, US postal code like `"VA"`) — places the person on the homepage map. Without it they still list, under "Location not yet on the map".
    - `specialties`, `industries` (fixed list in `lib/taxonomy.ts`; each maps to a homepage tier: Banking, Investing (asset management), Insurance, Finance (fintech)), `availability` (`Open to work` / `Open to freelance` / `Not looking`), `location`, `remote`, `links`.
-   - `evidence` — 2–5 items of `{ url, tier: "A"|"B"|"C", finance, roleNote, lastChecked: "YYYY-MM-DD" or "", isLive }`.
+   - `evidence` — 2–5 items of `{ url, kind: "product"|"system"|"shipped", cleared, roleNote, lastChecked: "YYYY-MM-DD" or "", isLive }`. `kind` is Live product / System in use / Shipped work (labels in `lib/taxonomy.ts`); `cleared: true` marks work that passed compliance or legal review and shipped. These are categories, not grades.
    - `verifiedAt` — the decision date, `YYYY-MM-DD`.
    - `status` — `"admitted"` to list, `"lapsed"` to hide.
-4. `npm run check-links -- --write` to stamp live status, then `npm run build`. The build enforces the link rule for admitted profiles (2+ links, one live, one A/B; or 3 links if all C).
+4. `npm run check-links -- --write` to stamp live status, then `npm run build`. The build enforces the link rule for admitted profiles (2+ links, one live, one live product or system in use; or 3 links if all are shipped work).
 5. Commit and push. Netlify redeploys.
 
 **Ordering and lapsing.** The directory lists admitted profiles newest `verifiedAt` first. A profile whose `verifiedAt` is more than 12 months + 30 days old is hidden automatically at the next build (and the build prints a warning) — set a new `verifiedAt` after re-verification, or set `status: "lapsed"`.
@@ -99,7 +99,7 @@ content/jobs/         one JSON file per job (+ _template.json)
 content/employers.json employer boards for npm run import-jobs
 lib/schema.ts         zod profile schema (+ link rule for admitted profiles)
 lib/rubric.ts         the link-count rule, shared by build and /apply
-lib/taxonomy.ts       specialties, industries, availability, evidence tiers, SECTORS
+lib/taxonomy.ts       specialties, industries, availability, evidence kinds, SECTORS
 lib/us-states.ts      state codes + FIPS; lib/us-dots.json is the generated map grid
 lib/profiles.ts       load + validate + sort + lapse logic
 lib/jobs.ts           job schema, loader, 60-day expiry, salary formatting
