@@ -3,6 +3,7 @@
   "title": "Product Design Director, Growth & Acquisitions, Business Cards and Payments",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "VA",
   "location": "McLean, VA · New York, NY",
@@ -27,8 +28,7 @@
     "ids": [
       "R1004316"
     ],
-    "publishedAt": "2026-10-28",
-    "syncedAt": "2026-12-05"
-  },
-  "logo": "/logos/capital-one.svg"
+    "publishedAt": "2026-12-10",
+    "syncedAt": "2026-12-11"
+  }
 }

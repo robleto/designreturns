@@ -1,0 +1,35 @@
+{
+  "slug": "capital-one-senior-manager-ic-content-designer",
+  "title": "Senior Manager (IC), Content Designer",
+  "company": "Capital One",
+  "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
+  "sector": "banking",
+  "state": "VA",
+  "location": "McLean, VA · New York, NY · Richmond, VA",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 200700,
+    "max": 229100,
+    "period": "year"
+  },
+  "summary": "In this forward-looking role, you’ll work closely with Strategic Futures designers who are building working proofs-of-concept for AI-powered customer experiences—spanning smarter, more personalized interfaces as well as 1st- and 3rd-party agentic interactions.",
+  "specialties": [
+    "Content design"
+  ],
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Manager--IC---Content-Designer_R1007653-1",
+  "postedAt": "2026-12-19",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "capital-one",
+    "key": "senior-manager-ic-content-designer",
+    "ids": [
+      "R1007653",
+      "R1007722"
+    ],
+    "publishedAt": "2026-12-18",
+    "syncedAt": "2026-12-19"
+  }
+}

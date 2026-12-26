@@ -19,7 +19,7 @@
   ],
   "applyUrl": "https://jobs.ashbyhq.com/plaid/7b3df21a-1475-4d00-abe1-acf5d5b8844c",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "ashby",
     "employer": "plaid",
@@ -28,6 +28,7 @@
       "7b3df21a-1475-4d00-abe1-acf5d5b8844c"
     ],
     "publishedAt": "2026-10-23",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-16",
+    "removedAt": "2026-12-16"
   }
 }

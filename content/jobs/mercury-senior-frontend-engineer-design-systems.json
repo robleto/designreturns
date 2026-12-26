@@ -20,7 +20,7 @@
   ],
   "applyUrl": "https://job-boards.greenhouse.io/mercury/jobs/6252006004",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "greenhouse",
     "employer": "mercury",
@@ -29,6 +29,7 @@
       "6252006004"
     ],
     "publishedAt": "2026-11-06",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-08",
+    "removedAt": "2026-12-08"
   }
 }

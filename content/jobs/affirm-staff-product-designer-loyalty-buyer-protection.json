@@ -1,0 +1,33 @@
+{
+  "slug": "affirm-staff-product-designer-loyalty-buyer-protection",
+  "title": "Staff Product Designer, Loyalty Buyer Protection",
+  "company": "Affirm",
+  "companyUrl": "https://www.affirm.com",
+  "sector": "finance",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 195000,
+    "max": 255000,
+    "period": "year"
+  },
+  "summary": "As a Staff Product Designer at Affirm, you’ll shape the vision and own design from the ground up for two new 0-to-1 programs: Buyer Protection and Loyalty.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/affirm/jobs/8215882003",
+  "postedAt": "2026-12-08",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "affirm",
+    "key": "staff-product-designer-loyalty-buyer-protection",
+    "ids": [
+      "8215882003"
+    ],
+    "publishedAt": "2026-12-07",
+    "syncedAt": "2026-12-08"
+  },
+  "logo": "/logos/affirm.svg"
+}

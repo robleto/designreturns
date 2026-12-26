@@ -20,7 +20,7 @@
   ],
   "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/8310197?t=gh_src=&gh_jid=8310197",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "greenhouse",
     "employer": "robinhood",
@@ -29,6 +29,7 @@
       "8310197"
     ],
     "publishedAt": "2026-11-03",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-18",
+    "removedAt": "2026-12-18"
   }
 }

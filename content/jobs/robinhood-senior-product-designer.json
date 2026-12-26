@@ -1,0 +1,35 @@
+{
+  "slug": "robinhood-senior-product-designer",
+  "title": "Senior Product Designer",
+  "company": "Robinhood",
+  "companyUrl": "https://robinhood.com",
+  "logo": "/logos/robinhood.svg",
+  "sector": "investing",
+  "state": "NY",
+  "location": "New York, NY · Menlo Park, CA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 156166,
+    "max": 179590,
+    "period": "year"
+  },
+  "summary": "We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/8469741?t=gh_src=&gh_jid=8469741",
+  "postedAt": "2026-12-17",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "robinhood",
+    "key": "senior-product-designer",
+    "ids": [
+      "8469741",
+      "8469765"
+    ],
+    "publishedAt": "2026-12-09",
+    "syncedAt": "2026-12-17"
+  }
+}
