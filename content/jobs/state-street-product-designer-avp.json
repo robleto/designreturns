@@ -1,0 +1,34 @@
+{
+  "slug": "state-street-product-designer-avp",
+  "title": "Product Designer, AVP",
+  "company": "State Street",
+  "companyUrl": "https://www.statestreet.com",
+  "sector": "investing",
+  "state": "NJ",
+  "location": "Burlington Massachusetts, NJ · Clifton, NJ",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 80000,
+    "max": 140000,
+    "period": "year"
+  },
+  "summary": "Charles River for Private Markets is seeking a Senior Product Designer to collaborate with Product and Engineering to build new experiences that turn complex concepts and processes into simple and intuitive business outcomes for our private markets clients.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://statestreet.wd1.myworkdayjobs.com/Global/job/Burlington-Massachusetts/Business-Analysis--AVP-1_R-786883",
+  "postedAt": "2026-12-28",
+  "status": "open",
+  "source": {
+    "ats": "workday",
+    "employer": "state-street",
+    "key": "product-designer-avp",
+    "ids": [
+      "R-786883"
+    ],
+    "publishedAt": "2026-10-19",
+    "syncedAt": "2026-12-28"
+  },
+  "logo": "/logos/state-street.svg"
+}
