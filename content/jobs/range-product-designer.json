@@ -1,0 +1,33 @@
+{
+  "slug": "range-product-designer",
+  "title": "Product Designer",
+  "company": "Range",
+  "companyUrl": "https://www.range.com",
+  "sector": "investing",
+  "state": "VA",
+  "location": "McLean, VA",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 100000,
+    "max": 270000,
+    "period": "year"
+  },
+  "summary": "We're looking for Product Designers at multiple levels, from mid-level to staff. At every level, we're looking for taste, craft, and the ability to build with AI.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/range/ea3eb7d9-f3a6-4a24-a6e1-5019db3f4e03",
+  "postedAt": "2026-12-11",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "range",
+    "key": "product-designer",
+    "ids": [
+      "ea3eb7d9-f3a6-4a24-a6e1-5019db3f4e03"
+    ],
+    "publishedAt": "2025-12-12",
+    "syncedAt": "2026-12-11"
+  }
+}

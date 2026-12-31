@@ -3,6 +3,7 @@
   "title": "Product Design Manager",
   "company": "Capital One",
   "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
   "sector": "banking",
   "state": "NY",
   "location": "New York, NY · Richmond, VA · McLean, VA",
@@ -28,8 +29,7 @@
       "R1003093",
       "R232575"
     ],
-    "publishedAt": "2026-09-30",
-    "syncedAt": "2026-12-06"
-  },
-  "logo": "/logos/capital-one.svg"
+    "publishedAt": "2026-10-06",
+    "syncedAt": "2026-12-18"
+  }
 }

@@ -5,8 +5,8 @@
   "companyUrl": "https://addepar.com",
   "sector": "investing",
   "state": "NY",
-  "location": "New York, NY",
-  "workplace": "On-site",
+  "location": "Remote, US",
+  "workplace": "Remote (US)",
   "employment": "Full-time",
   "salary": {
     "min": 172000,
@@ -28,6 +28,6 @@
       "8951132002"
     ],
     "publishedAt": "2026-11-20",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-12"
   }
 }

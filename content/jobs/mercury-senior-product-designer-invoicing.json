@@ -1,0 +1,33 @@
+{
+  "slug": "mercury-senior-product-designer-invoicing",
+  "title": "Senior Product Designer - Invoicing",
+  "company": "Mercury",
+  "companyUrl": "https://mercury.com",
+  "sector": "finance",
+  "state": "CA",
+  "location": "California · New York · Oregon · Remote",
+  "workplace": "Remote (US)",
+  "employment": "Full-time",
+  "salary": {
+    "min": 189000,
+    "max": 236200,
+    "period": "year"
+  },
+  "summary": "You’ll own the full Invoicing experience: the dashboard where businesses track what they’re owed, the builder where they create invoices, and the payer experience on the other side.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/mercury/jobs/6283895004",
+  "postedAt": "2026-12-09",
+  "status": "open",
+  "source": {
+    "ats": "greenhouse",
+    "employer": "mercury",
+    "key": "senior-product-designer-invoicing",
+    "ids": [
+      "6283895004"
+    ],
+    "publishedAt": "2026-12-08",
+    "syncedAt": "2026-12-09"
+  }
+}

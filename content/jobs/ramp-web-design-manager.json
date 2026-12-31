@@ -1,0 +1,33 @@
+{
+  "slug": "ramp-web-design-manager",
+  "title": "Web Design Manager",
+  "company": "Ramp",
+  "companyUrl": "https://ramp.com",
+  "sector": "finance",
+  "state": "NY",
+  "location": "New York, NY",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 162000,
+    "max": 223000,
+    "period": "year"
+  },
+  "summary": "We’re looking for a Web Design Manager to lead the people, systems, and day-to-day decisions behind Ramp’s web experience. You’ll combine excellent hands-on design with a strong ability to organize a team’s work across competing priorities.",
+  "specialties": [
+    "Marketing sites"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/ramp/adcef3bb-54a8-48e1-a63f-5a22051f2917",
+  "postedAt": "2026-12-08",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "ramp",
+    "key": "web-design-manager",
+    "ids": [
+      "adcef3bb-54a8-48e1-a63f-5a22051f2917"
+    ],
+    "publishedAt": "2026-12-07",
+    "syncedAt": "2026-12-08"
+  }
+}

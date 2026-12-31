@@ -1,0 +1,36 @@
+{
+  "slug": "capital-one-principal-associate-front-end-design-systems",
+  "title": "Principal Associate, Front End Design Systems",
+  "company": "Capital One",
+  "companyUrl": "https://www.capitalone.com",
+  "logo": "/logos/capital-one.svg",
+  "sector": "banking",
+  "state": "TX",
+  "location": "Plano, TX",
+  "workplace": "Hybrid",
+  "employment": "Full-time",
+  "salary": {
+    "min": 119400,
+    "max": 136200,
+    "period": "year"
+  },
+  "summary": "Build with Excellence: As a hands-on individual contributor, you will write clean, scalable, and highly performant code for our core component libraries and design system tooling.",
+  "specialties": [
+    "Design systems",
+    "Front-end"
+  ],
+  "applyUrl": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Principal-Associate--Front-End-Design-Systems_R1007663-1",
+  "postedAt": "2026-12-18",
+  "status": "closed",
+  "source": {
+    "ats": "workday",
+    "employer": "capital-one",
+    "key": "principal-associate-front-end-design-systems",
+    "ids": [
+      "R1007663"
+    ],
+    "publishedAt": "2026-12-17",
+    "syncedAt": "2026-12-19",
+    "removedAt": "2026-12-19"
+  }
+}

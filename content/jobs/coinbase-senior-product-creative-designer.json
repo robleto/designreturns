@@ -20,7 +20,7 @@
   ],
   "applyUrl": "https://www.coinbase.com/careers/positions/8402798?gh_jid=8402798",
   "postedAt": "2026-12-05",
-  "status": "open",
+  "status": "closed",
   "source": {
     "ats": "greenhouse",
     "employer": "coinbase",
@@ -29,6 +29,7 @@
       "8402798"
     ],
     "publishedAt": "2026-11-19",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-25",
+    "removedAt": "2026-12-25"
   }
 }

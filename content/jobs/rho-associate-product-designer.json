@@ -1,0 +1,33 @@
+{
+  "slug": "rho-associate-product-designer",
+  "title": "Associate Product Designer",
+  "company": "Rho",
+  "companyUrl": "https://www.rho.co",
+  "sector": "finance",
+  "state": "NY",
+  "location": "NYC",
+  "workplace": "On-site",
+  "employment": "Full-time",
+  "salary": {
+    "min": 97000,
+    "max": 128000,
+    "period": "year"
+  },
+  "summary": "This role is built around mentorship. You'll work side by side with an experienced designer on real product work from your first week, with regular critique, clear expectations and room to take on more as you grow.",
+  "specialties": [
+    "Product UI"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/rho/eff06462-986b-417f-b47c-aabaa170284f",
+  "postedAt": "2026-12-18",
+  "status": "open",
+  "source": {
+    "ats": "ashby",
+    "employer": "rho",
+    "key": "associate-product-designer",
+    "ids": [
+      "eff06462-986b-417f-b47c-aabaa170284f"
+    ],
+    "publishedAt": "2026-12-17",
+    "syncedAt": "2026-12-18"
+  }
+}

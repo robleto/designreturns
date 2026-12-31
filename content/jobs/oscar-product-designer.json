@@ -10,8 +10,8 @@
   "workplace": "Hybrid",
   "employment": "Full-time",
   "salary": {
-    "min": 123372,
-    "max": 161925,
+    "min": 125802,
+    "max": 165116,
     "period": "year"
   },
   "summary": "This is a hands-on Product Designer role on Oscar’s Internal Tools team. You’ll work with Product, Engineering, Research, Data, and Network Operations to understand how people work across tools, then design, test, and ship improvements.",
@@ -30,6 +30,6 @@
       "7681404"
     ],
     "publishedAt": "2026-03-05",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-31"
   }
 }
