@@ -10,8 +10,8 @@
   "workplace": "Hybrid",
   "employment": "Full-time",
   "salary": {
-    "min": 149040,
-    "max": 195615,
+    "min": 151976,
+    "max": 199468,
     "period": "year"
   },
   "summary": "You’ll own the design direction for the system behind Oscar’s internal tools. It powers products across claims, clinical care, and provider operations. Designers, engineers, product managers, and business teams use it to explore ideas and build products.",
@@ -33,6 +33,6 @@
       "8429971"
     ],
     "publishedAt": "2026-11-30",
-    "syncedAt": "2026-12-05"
+    "syncedAt": "2026-12-31"
   }
 }
